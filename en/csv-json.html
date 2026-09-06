@@ -26,6 +26,20 @@
 <link rel="stylesheet" href="../css/style.css">
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CSV JSON Converter","url":"https://wooasheet.wooahouse.com/en/csv-json.html","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Does the first CSV row automatically become the keys?","acceptedAnswer":{"@type":"Answer","text":"Yes. The first row is treated as the header and each column name becomes a key in the JSON objects. Add a header row first if your CSV does not have one."}},
+    {"@type":"Question","name":"What JSON shape does JSON → CSV accept?","acceptedAnswer":{"@type":"Answer","text":"Only an array of objects ([{...}, {...}]). A single top-level object is converted to a one-row CSV; nested objects and arrays are flattened to strings."}},
+    {"@type":"Question","name":"Are numbers and booleans preserved?","acceptedAnswer":{"@type":"Answer","text":"CSV has no data types, so values are read as strings. If you need real types, parse them in code afterward; the JSON → CSV direction keeps the original types."}},
+    {"@type":"Question","name":"Do Korean or other non-ASCII keys and values survive?","acceptedAnswer":{"@type":"Answer","text":"Yes. Everything is handled as UTF-8, and the downloaded file includes a BOM so it opens correctly in Excel."}},
+    {"@type":"Question","name":"How large a file can it handle?","acceptedAnswer":{"@type":"Answer","text":"Up to 20MB. Tens of thousands of rows work in the browser, though it may take a few seconds depending on your device."}},
+    {"@type":"Question","name":"Is my file uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment."}}
+  ]
+}
+</script>
 <style>
   .lang-switcher{display:flex;align-items:center;gap:4px;}
   .lang-switcher a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:0.8rem;font-weight:600;padding:3px 8px;border-radius:12px;transition:background 0.15s;}
@@ -94,6 +108,12 @@
     <a href="csv-markdown.html" class="related-card"><span class="related-icon">📝</span><span>CSV → Markdown Table</span></a>
   </div>
 </div>
+<section class="tool-guide"><h2>How to use CSV ↔ JSON Converter</h2><ol><li>On the CSV → JSON tab, drop a .csv or .xlsx file or click "Choose file".</li><li>The first row is read as the header, so each column name becomes a JSON key.</li><li>Check the preview (first 3 items) and click "Download JSON".</li><li>On the JSON → CSV tab, paste an array of objects or upload a .json file to get a CSV back.</li></ol><h3>When it helps</h3><ul><li>Opening an API response (JSON) in Excel by converting it to CSV</li><li>Moving data organized in a spreadsheet into mock data (JSON) for a web project</li><li>Exporting a table you maintain as a spreadsheet into a database seed or config file</li><li>Converting spreadsheet data into the JSON shape a no-code or automation tool expects</li></ul><h3>Example</h3><div class="example-grid"><div><h4>Input (CSV)</h4><pre>name,age,city
+Alice,30,NYC
+Bob,25,LA</pre></div><div><h4>Output (JSON)</h4><pre>[
+  { "name": "Alice", "age": "30", "city": "NYC" },
+  { "name": "Bob", "age": "25", "city": "LA" }
+]</pre></div></div></section>
 <div class="wooa-orig-anchor"></div>
   <div class="tips-panel"><h3>💡 Tips</h3><ul>
     <li>CSV → JSON: The first row is used as the header and becomes JSON keys</li>
@@ -101,13 +121,7 @@
     <li>Output JSON is formatted with 2-space indentation for readability</li>
   </ul></div>
 
-  <div style="margin-top:24px;"><h2 style="font-size:1.1rem;font-weight:700;margin-bottom:16px;">FAQ</h2>
-    <div style="display:flex;flex-direction:column;gap:8px;">
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Can a single JSON object (not an array) be converted?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">Yes — a single object is automatically wrapped in an array and converted to a one-row CSV.</p></details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">How are nested JSON objects handled?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">Nested objects are converted to strings. This tool is optimized for flat key-value arrays.</p></details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Is my file sent to a server?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">No. All conversion happens entirely in your browser — nothing is uploaded.</p></details>
-    </div>
-  </div>
+  <div class="faq-section"><h2>FAQ</h2><details><summary>Does the first CSV row automatically become the keys?</summary><p>Yes. The first row is treated as the header and each column name becomes a key in the JSON objects. Add a header row first if your CSV does not have one.</p></details><details><summary>What JSON shape does JSON → CSV accept?</summary><p>Only an array of objects ([{...}, {...}]). A single top-level object is converted to a one-row CSV; nested objects and arrays are flattened to strings.</p></details><details><summary>Are numbers and booleans preserved?</summary><p>CSV has no data types, so values are read as strings. If you need real types, parse them in code afterward; the JSON → CSV direction keeps the original types.</p></details><details><summary>Do Korean or other non-ASCII keys and values survive?</summary><p>Yes. Everything is handled as UTF-8, and the downloaded file includes a BOM so it opens correctly in Excel.</p></details><details><summary>How large a file can it handle?</summary><p>Up to 20MB. Tens of thousands of rows work in the browser, though it may take a few seconds depending on your device.</p></details><details><summary>Is my file uploaded to a server?</summary><p>No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment.</p></details></div>
 </div>
 <aside class="tool-sidebar"></aside>
 </div>

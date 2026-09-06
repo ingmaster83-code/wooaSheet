@@ -26,6 +26,20 @@
 <link rel="stylesheet" href="../css/style.css">
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CSV Statistics Analyzer","url":"https://wooasheet.wooahouse.com/en/csv-stats.html","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Which statistics are computed?","acceptedAnswer":{"@type":"Answer","text":"For numeric columns: count, missing, min, max, mean, median, standard deviation. For text columns: number of unique values and the most frequent value."}},
+    {"@type":"Question","name":"Are only numeric columns analyzed?","acceptedAnswer":{"@type":"Answer","text":"No. Text columns get unique count, missing count, and the most common value."}},
+    {"@type":"Question","name":"Are empty values included in the calculations?","acceptedAnswer":{"@type":"Answer","text":"Empty values are excluded from numeric calculations like the mean, and the missing count is reported separately."}},
+    {"@type":"Question","name":"A numeric column is being read as text.","acceptedAnswer":{"@type":"Answer","text":"Mixed-in separators (1,000) or units (30 pcs) make a column read as text. Remove the symbols with the CSV cleanup tool and re-run."}},
+    {"@type":"Question","name":"Is it OK with many columns?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every column is summarized at once, so you can scan data with dozens of columns on one screen."}},
+    {"@type":"Question","name":"Is my file uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment."}}
+  ]
+}
+</script>
 <style>
   .lang-switcher{display:flex;align-items:center;gap:4px;}
   .lang-switcher a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:0.8rem;font-weight:600;padding:3px 8px;border-radius:12px;transition:background 0.15s;}
@@ -85,6 +99,7 @@
     <a href="csv-json.html" class="related-card"><span class="related-icon">📋</span><span>CSV ↔ JSON Converter</span></a>
   </div>
 </div>
+<section class="tool-guide"><h2>How to use CSV Basic Statistics</h2><ol><li>Upload a CSV file.</li><li>Each column's type (numeric/text) is detected automatically and statistics are computed.</li><li>Review the per-column summary and optionally download the stats as CSV.</li></ol><h3>When it helps</h3><ul><li>Quickly understanding the distribution and outliers of new data</li><li>Getting the mean, median, and standard deviation of numeric columns</li><li>Checking how many missing (empty) values each column has</li><li>Producing a descriptive-statistics summary for a report</li></ul></section>
 <div class="wooa-orig-anchor"></div>
   <div class="tips-panel"><h3>💡 Tips</h3><ul>
     <li>🔢 Numeric type: a column is detected as numeric if ≥80% of non-empty values are numbers</li>
@@ -92,13 +107,7 @@
     <li>Unique count: the number of distinct values in each column</li>
   </ul></div>
 
-  <div style="margin-top:24px;"><h2 style="font-size:1.1rem;font-weight:700;margin-bottom:16px;">FAQ</h2>
-    <div style="display:flex;flex-direction:column;gap:8px;">
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Where can I see the median?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">Currently only the mean (average) is provided. Use the MEDIAN function in the Spreadsheet Editor for the median.</p></details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Can I save the statistics results?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">Use your browser's Print (Ctrl+P) function to save as PDF, or copy the table manually.</p></details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Is my file sent to a server?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">No. All analysis happens entirely in your browser — nothing is uploaded.</p></details>
-    </div>
-  </div>
+  <div class="faq-section"><h2>FAQ</h2><details><summary>Which statistics are computed?</summary><p>For numeric columns: count, missing, min, max, mean, median, standard deviation. For text columns: number of unique values and the most frequent value.</p></details><details><summary>Are only numeric columns analyzed?</summary><p>No. Text columns get unique count, missing count, and the most common value.</p></details><details><summary>Are empty values included in the calculations?</summary><p>Empty values are excluded from numeric calculations like the mean, and the missing count is reported separately.</p></details><details><summary>A numeric column is being read as text.</summary><p>Mixed-in separators (1,000) or units (30 pcs) make a column read as text. Remove the symbols with the CSV cleanup tool and re-run.</p></details><details><summary>Is it OK with many columns?</summary><p>Yes. Every column is summarized at once, so you can scan data with dozens of columns on one screen.</p></details><details><summary>Is my file uploaded to a server?</summary><p>No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment.</p></details></div>
 </div>
 <aside class="tool-sidebar"></aside>
 </div>

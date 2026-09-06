@@ -39,26 +39,32 @@
     {
       "@type": "Question",
       "name": "어떤 차트 유형을 지원하나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "막대, 선, 파이, 산점도 등 다양한 차트 유형을 지원합니다."
-      }
+      "acceptedAnswer": { "@type": "Answer", "text": "막대, 선, 파이, 도넛 차트를 지원합니다. 항목 비교는 막대, 시간 추이는 선, 비중은 파이·도넛이 적합합니다." }
     },
     {
       "@type": "Question",
       "name": "차트를 이미지로 저장할 수 있나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "네. PNG 또는 SVG 형식으로 저장할 수 있습니다."
-      }
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 완성된 차트를 PNG 파일로 내려받아 문서·슬라이드·웹에 바로 넣을 수 있습니다." }
     },
     {
       "@type": "Question",
-      "name": "파일이 서버에 저장되나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "아니요. 모든 처리는 브라우저 안에서만 이루어지며 파일은 서버로 전송되지 않습니다. 개인정보와 민감한 데이터가 외부로 유출될 걱정이 없으며, 기업 보안 환경에서도 안심하고 사용할 수 있습니다."
-      }
+      "name": "데이터 계열을 여러 개 넣을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "막대·선 차트는 값 열을 여러 개 선택해 계열을 겹쳐 표시할 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "한글 라벨·제목이 이미지에서 깨지지 않나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 한글이 정상적으로 렌더링되어 저장됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "데이터가 많으면 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "항목이 너무 많으면 라벨이 겹칠 수 있으니, 상위 N개만 필터링하거나 값 기준으로 정렬한 뒤 차트를 만드는 것이 좋습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "파일이 인터넷에 업로드되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 처리는 브라우저 안에서만 이루어지며 파일은 서버로 전송되지 않습니다. 개인정보와 민감한 데이터가 외부로 유출될 걱정이 없으며, 기업 보안 환경에서도 안심하고 사용할 수 있습니다." }
     }
   ]
 }
@@ -128,8 +134,9 @@
     <a href="csv-json.html" class="related-card"><span class="related-icon">📋</span><span>CSV ↔ JSON 변환</span></a>
   </div>
 </div>
+<section class="tool-guide"><h2>차트 생성기 사용 방법</h2><ol><li>CSV 파일을 업로드하거나 데이터를 붙여넣습니다.</li><li>차트 유형(막대·선·파이·도넛)과 라벨 열·값 열을 선택합니다.</li><li>색상·제목을 조정한 뒤 "PNG로 저장"을 눌러 이미지를 내려받습니다.</li></ol><h3>이럴 때 유용합니다</h3><ul><li>보고서·발표자료에 넣을 간단한 차트를 빠르게 만들 때</li><li>엑셀·구글시트를 열지 않고 데이터를 시각적으로 확인할 때</li><li>블로그·SNS에 올릴 데이터 이미지를 만들 때</li><li>월별 추이나 항목별 비중을 한눈에 보여줄 때</li></ul></section>
 <div class="wooa-orig-anchor"></div>
-<div class="faq-section"><h2>자주 묻는 질문</h2><details><summary>어떤 차트 유형을 지원하나요?</summary><p>막대, 선, 파이, 산점도 등 다양한 차트 유형을 지원합니다.</p></details><details><summary>차트를 이미지로 저장할 수 있나요?</summary><p>네. PNG 또는 SVG 형식으로 저장할 수 있습니다.</p></details><details><summary>파일이 서버에 저장되나요?</summary><p>아니요. 모든 처리는 브라우저 안에서만 이루어지며 파일은 서버로 전송되지 않습니다. 개인정보와 민감한 데이터가 외부로 유출될 걱정이 없으며, 기업 보안 환경에서도 안심하고 사용할 수 있습니다.</p></details></div>
+<div class="faq-section"><h2>자주 묻는 질문</h2><details><summary>어떤 차트 유형을 지원하나요?</summary><p>막대, 선, 파이, 도넛 차트를 지원합니다. 항목 비교는 막대, 시간 추이는 선, 비중은 파이·도넛이 적합합니다.</p></details><details><summary>차트를 이미지로 저장할 수 있나요?</summary><p>네. 완성된 차트를 PNG 파일로 내려받아 문서·슬라이드·웹에 바로 넣을 수 있습니다.</p></details><details><summary>데이터 계열을 여러 개 넣을 수 있나요?</summary><p>막대·선 차트는 값 열을 여러 개 선택해 계열을 겹쳐 표시할 수 있습니다.</p></details><details><summary>한글 라벨·제목이 이미지에서 깨지지 않나요?</summary><p>네. 한글이 정상적으로 렌더링되어 저장됩니다.</p></details><details><summary>데이터가 많으면 어떻게 되나요?</summary><p>항목이 너무 많으면 라벨이 겹칠 수 있으니, 상위 N개만 필터링하거나 값 기준으로 정렬한 뒤 차트를 만드는 것이 좋습니다.</p></details><details><summary>파일이 인터넷에 업로드되나요?</summary><p>아니요. 모든 처리는 브라우저 안에서만 이루어지며 파일은 서버로 전송되지 않습니다. 개인정보와 민감한 데이터가 외부로 유출될 걱정이 없으며, 기업 보안 환경에서도 안심하고 사용할 수 있습니다.</p></details></div>
   <div class="tips-panel"><h3>💡 사용 팁</h3><ul>
     <li>첫 행은 헤더(열 이름)로 인식됩니다</li>
     <li>파이/도넛 차트는 숫자 데이터 열을 선택하세요</li>

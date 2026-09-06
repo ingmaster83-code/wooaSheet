@@ -53,26 +53,32 @@
     {
       "@type": "Question",
       "name": "생성된 SQL을 바로 데이터베이스에 실행할 수 있나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "MySQL, PostgreSQL 등 표준 SQL 문법으로 생성됩니다. DB 종류에 따라 일부 수정이 필요할 수 있습니다."
-      }
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 표준 INSERT 문법이라 MySQL·PostgreSQL·SQLite 등 대부분의 DB에서 실행됩니다. 다만 테이블은 미리 만들어져 있어야 합니다." }
     },
     {
       "@type": "Question",
-      "name": "테이블 이름을 직접 설정할 수 있나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "네. 변환 옵션에서 테이블 이름을 지정할 수 있습니다."
-      }
+      "name": "테이블 이름과 컬럼명을 바꿀 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "테이블 이름은 직접 입력하고, 컬럼명은 CSV 첫 행 값을 그대로 사용합니다. 컬럼명을 바꾸려면 CSV의 헤더를 먼저 수정하세요." }
     },
     {
       "@type": "Question",
-      "name": "파일이 서버에 저장되나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "아니요. 모든 처리는 브라우저 안에서만 이루어지며 파일은 서버로 전송되지 않습니다. 개인정보와 민감한 데이터가 외부로 유출될 걱정이 없으며, 기업 보안 환경에서도 안심하고 사용할 수 있습니다."
-      }
+      "name": "작은따옴표가 들어간 값은 어떻게 처리되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "값 안의 작은따옴표는 자동으로 두 개('')로 이스케이프되어 SQL 구문 오류나 인젝션 위험을 방지합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "숫자를 따옴표 없이 넣어주나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "순수한 정수·실수로 보이는 값은 따옴표 없이, 나머지는 문자열로 감싸서 출력합니다. NULL 문자열은 키워드 NULL로 변환됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "행이 많으면 한 문장이 너무 길어지지 않나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "배치 크기를 지정하면 그 행 수마다 INSERT문을 끊어 여러 문장으로 나눠 줍니다. 보통 100~500 사이를 권장합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "파일이 인터넷에 업로드되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 처리는 브라우저 안에서만 이루어지며 파일은 서버로 전송되지 않습니다. 개인정보와 민감한 데이터가 외부로 유출될 걱정이 없으며, 기업 보안 환경에서도 안심하고 사용할 수 있습니다." }
     }
   ]
 }
@@ -149,8 +155,13 @@
     <a href="csv-markdown.html" class="related-card"><span class="related-icon">📝</span><span>CSV → 마크다운 테이블</span></a>
   </div>
 </div>
+<section class="tool-guide"><h2>CSV → SQL 변환기 사용 방법</h2><ol><li>CSV 파일을 업로드하면 첫 행이 컬럼명으로 인식됩니다.</li><li>대상 테이블 이름, INSERT 종류(일반 / INSERT IGNORE / REPLACE), 한 번에 묶을 배치 크기를 설정합니다.</li><li>생성된 INSERT문을 복사해 DB 클라이언트나 마이그레이션 스크립트에 붙여넣어 실행합니다.</li></ol><h3>이럴 때 유용합니다</h3><ul><li>엑셀로 받은 초기 데이터를 개발 DB에 한 번에 넣을 때</li><li>테스트용 시드 데이터를 빠르게 만들 때</li><li>운영 데이터 일부를 CSV로 내보낸 뒤 다른 DB로 옮길 때</li><li>코드 리뷰나 문서에 예시 INSERT문이 필요할 때</li></ul><h3>변환 예시</h3><div class="example-grid"><div><h4>입력 (CSV)</h4><pre>id,name,price
+1,커피,4500
+2,라떼,5000</pre></div><div><h4>출력 (SQL)</h4><pre>INSERT INTO products (id, name, price) VALUES
+(1, '커피', 4500),
+(2, '라떼', 5000);</pre></div></div></section>
 <div class="wooa-orig-anchor"></div>
-<div class="faq-section"><h2>자주 묻는 질문</h2><details><summary>생성된 SQL을 바로 데이터베이스에 실행할 수 있나요?</summary><p>MySQL, PostgreSQL 등 표준 SQL 문법으로 생성됩니다. DB 종류에 따라 일부 수정이 필요할 수 있습니다.</p></details><details><summary>테이블 이름을 직접 설정할 수 있나요?</summary><p>네. 변환 옵션에서 테이블 이름을 지정할 수 있습니다.</p></details><details><summary>파일이 서버에 저장되나요?</summary><p>아니요. 모든 처리는 브라우저 안에서만 이루어지며 파일은 서버로 전송되지 않습니다. 개인정보와 민감한 데이터가 외부로 유출될 걱정이 없으며, 기업 보안 환경에서도 안심하고 사용할 수 있습니다.</p></details></div>
+<div class="faq-section"><h2>자주 묻는 질문</h2><details><summary>생성된 SQL을 바로 데이터베이스에 실행할 수 있나요?</summary><p>네. 표준 INSERT 문법이라 MySQL·PostgreSQL·SQLite 등 대부분의 DB에서 실행됩니다. 다만 테이블은 미리 만들어져 있어야 합니다.</p></details><details><summary>테이블 이름과 컬럼명을 바꿀 수 있나요?</summary><p>테이블 이름은 직접 입력하고, 컬럼명은 CSV 첫 행 값을 그대로 사용합니다. 컬럼명을 바꾸려면 CSV의 헤더를 먼저 수정하세요.</p></details><details><summary>작은따옴표가 들어간 값은 어떻게 처리되나요?</summary><p>값 안의 작은따옴표는 자동으로 두 개('')로 이스케이프되어 SQL 구문 오류나 인젝션 위험을 방지합니다.</p></details><details><summary>숫자를 따옴표 없이 넣어주나요?</summary><p>순수한 정수·실수로 보이는 값은 따옴표 없이, 나머지는 문자열로 감싸서 출력합니다. NULL 문자열은 키워드 NULL로 변환됩니다.</p></details><details><summary>행이 많으면 한 문장이 너무 길어지지 않나요?</summary><p>배치 크기를 지정하면 그 행 수마다 INSERT문을 끊어 여러 문장으로 나눠 줍니다. 보통 100~500 사이를 권장합니다.</p></details><details><summary>파일이 인터넷에 업로드되나요?</summary><p>아니요. 모든 처리는 브라우저 안에서만 이루어지며 파일은 서버로 전송되지 않습니다. 개인정보와 민감한 데이터가 외부로 유출될 걱정이 없으며, 기업 보안 환경에서도 안심하고 사용할 수 있습니다.</p></details></div>
   <div class="tips-panel"><h3>💡 사용 팁</h3><ul>
     <li>첫 행이 열 이름(컬럼명)으로 사용됩니다. 영문 컬럼명을 권장합니다.</li>
     <li>숫자 값은 따옴표 없이, 문자열 값은 작은따옴표로 감싸집니다.</li>

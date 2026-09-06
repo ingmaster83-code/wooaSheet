@@ -37,27 +37,33 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "중복 기준 열을 선택할 수 있나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "네. 특정 열 또는 여러 열 조합으로 중복 기준을 설정할 수 있습니다."
-      }
+      "name": "중복 기준 열을 직접 고를 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 이메일이나 주문번호처럼 특정 열만 같으면 중복으로 볼지, 모든 열이 완전히 같을 때만 중복으로 볼지 선택할 수 있습니다." }
     },
     {
       "@type": "Question",
-      "name": "첫 번째 중복 행만 남기나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "기본적으로 첫 번째 등장한 행을 유지하고 나머지는 제거합니다."
-      }
+      "name": "중복 중 어느 행이 남나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "파일에서 먼저 나온 행(첫 번째)이 남고 이후 중복 행이 제거됩니다." }
     },
     {
       "@type": "Question",
-      "name": "파일이 서버에 저장되나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "아니요. 모든 처리는 브라우저 안에서만 이루어지며 파일은 서버로 전송되지 않습니다. 개인정보와 민감한 데이터가 외부로 유출될 걱정이 없으며, 기업 보안 환경에서도 안심하고 사용할 수 있습니다."
-      }
+      "name": "제거된 행이 몇 개인지 알 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "처리 후 원본 행 수, 남은 행 수, 제거된 행 수가 표시됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "대소문자나 앞뒤 공백 차이도 중복으로 보나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "기본적으로는 값이 정확히 같아야 중복으로 처리됩니다. \"Hong\"과 \"hong \"을 같게 보려면 CSV 정리 도구로 공백·대소문자를 먼저 통일하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "Excel 파일도 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. .xlsx 파일을 올리면 첫 시트를 대상으로 중복을 제거하고 CSV 또는 Excel로 저장할 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "파일이 인터넷에 업로드되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 처리는 브라우저 안에서만 이루어지며 파일은 서버로 전송되지 않습니다. 개인정보와 민감한 데이터가 외부로 유출될 걱정이 없으며, 기업 보안 환경에서도 안심하고 사용할 수 있습니다." }
     }
   ]
 }
@@ -122,8 +128,14 @@
     <a href="column-picker.html" class="related-card"><span class="related-icon">🗂️</span><span>열 선택·재정렬</span></a>
   </div>
 </div>
+<section class="tool-guide"><h2>CSV 중복 행 제거 사용 방법</h2><ol><li>CSV 또는 Excel 파일을 업로드합니다.</li><li>중복 판단 기준을 선택합니다 — 모든 열이 같을 때만, 또는 특정 열(예: 이메일)만 같으면 중복으로 간주.</li><li>중복 중 첫 행을 남기고 나머지를 제거한 결과를 CSV·Excel로 내려받습니다.</li></ol><h3>이럴 때 유용합니다</h3><ul><li>여러 곳에서 모은 연락처·회원 명단에서 같은 사람을 한 번만 남길 때</li><li>설문 응답에서 같은 사람이 두 번 제출한 항목을 정리할 때</li><li>상품 목록에서 코드가 겹치는 행을 없앨 때</li><li>로그·거래 데이터에서 완전히 동일한 중복 기록을 제거할 때</li></ul><h3>변환 예시</h3><div class="example-grid"><div><h4>입력</h4><pre>email,name
+a@x.com,홍길동
+b@x.com,김철수
+a@x.com,홍길동</pre></div><div><h4>출력 (email 기준)</h4><pre>email,name
+a@x.com,홍길동
+b@x.com,김철수</pre></div></div></section>
 <div class="wooa-orig-anchor"></div>
-<div class="faq-section"><h2>자주 묻는 질문</h2><details><summary>중복 기준 열을 선택할 수 있나요?</summary><p>네. 특정 열 또는 여러 열 조합으로 중복 기준을 설정할 수 있습니다.</p></details><details><summary>첫 번째 중복 행만 남기나요?</summary><p>기본적으로 첫 번째 등장한 행을 유지하고 나머지는 제거합니다.</p></details><details><summary>파일이 서버에 저장되나요?</summary><p>아니요. 모든 처리는 브라우저 안에서만 이루어지며 파일은 서버로 전송되지 않습니다. 개인정보와 민감한 데이터가 외부로 유출될 걱정이 없으며, 기업 보안 환경에서도 안심하고 사용할 수 있습니다.</p></details></div>
+<div class="faq-section"><h2>자주 묻는 질문</h2><details><summary>중복 기준 열을 직접 고를 수 있나요?</summary><p>네. 이메일이나 주문번호처럼 특정 열만 같으면 중복으로 볼지, 모든 열이 완전히 같을 때만 중복으로 볼지 선택할 수 있습니다.</p></details><details><summary>중복 중 어느 행이 남나요?</summary><p>파일에서 먼저 나온 행(첫 번째)이 남고 이후 중복 행이 제거됩니다.</p></details><details><summary>제거된 행이 몇 개인지 알 수 있나요?</summary><p>처리 후 원본 행 수, 남은 행 수, 제거된 행 수가 표시됩니다.</p></details><details><summary>대소문자나 앞뒤 공백 차이도 중복으로 보나요?</summary><p>기본적으로는 값이 정확히 같아야 중복으로 처리됩니다. "Hong"과 "hong "을 같게 보려면 CSV 정리 도구로 공백·대소문자를 먼저 통일하세요.</p></details><details><summary>Excel 파일도 되나요?</summary><p>네. .xlsx 파일을 올리면 첫 시트를 대상으로 중복을 제거하고 CSV 또는 Excel로 저장할 수 있습니다.</p></details><details><summary>파일이 인터넷에 업로드되나요?</summary><p>아니요. 모든 처리는 브라우저 안에서만 이루어지며 파일은 서버로 전송되지 않습니다. 개인정보와 민감한 데이터가 외부로 유출될 걱정이 없으며, 기업 보안 환경에서도 안심하고 사용할 수 있습니다.</p></details></div>
   <div class="tips-panel"><h3>💡 사용 팁</h3><ul>
     <li>첫 행은 헤더로 인식됩니다</li>
     <li>"모든 열" 기준: 완전히 동일한 행만 제거</li>

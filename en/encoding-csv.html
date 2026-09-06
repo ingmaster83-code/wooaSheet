@@ -26,6 +26,20 @@
 <link rel="stylesheet" href="../css/style.css">
 <script src="https://cdn.jsdelivr.net/npm/encoding-japanese@2.0.0/encoding.min.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CSV Encoding Converter","url":"https://wooasheet.wooahouse.com/en/encoding-csv.html","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Which encodings are supported?","acceptedAnswer":{"@type":"Answer","text":"UTF-8 (with or without BOM) and EUC-KR / CP949, which is common in Korean environments."}},
+    {"@type":"Question","name":"Which encoding do I pick when Korean is broken?","acceptedAnswer":{"@type":"Answer","text":"Usually set the source to EUC-KR (CP949) and the target to UTF-8. Choose the combination that shows correct Korean in the preview."}},
+    {"@type":"Question","name":"How do I make it open cleanly in Excel?","acceptedAnswer":{"@type":"Answer","text":"Save as UTF-8 with the BOM option. Excel auto-detects the encoding when a BOM is present."}},
+    {"@type":"Question","name":"Is only the encoding changed, not the content?","acceptedAnswer":{"@type":"Answer","text":"Yes. The characters and structure are identical; only how the file stores characters changes."}},
+    {"@type":"Question","name":"Can it also convert UTF-8 to EUC-KR?","acceptedAnswer":{"@type":"Answer","text":"Yes, for legacy systems that only accept EUC-KR. Characters not in EUC-KR (emoji, etc.) may be lost."}},
+    {"@type":"Question","name":"Is my file uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment."}}
+  ]
+}
+</script>
 <style>
   .lang-switcher{display:flex;align-items:center;gap:4px;}
   .lang-switcher a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:0.8rem;font-weight:600;padding:3px 8px;border-radius:12px;transition:background 0.15s;}
@@ -97,6 +111,7 @@
     <a href="csv-sql.html" class="related-card"><span class="related-icon">🗄️</span><span>CSV → SQL</span></a>
   </div>
 </div>
+<section class="tool-guide"><h2>How to use CSV Encoding Converter</h2><ol><li>Upload a CSV file whose Korean text looks garbled.</li><li>Pick the source encoding (usually EUC-KR/CP949) and the target (usually UTF-8). Use the preview to confirm the text looks right.</li><li>Download the converted file. Saving as UTF-8 includes a BOM so it opens in Excel too.</li></ol><h3>When it helps</h3><ul><li>A CSV from a bank, government, or store site shows Korean as "¿¿¿"</li><li>Using a CP949 file made by an old program in a modern tool</li><li>Uploading a EUC-KR file to a system that only accepts UTF-8</li><li>Fixing the root cause of broken Korean when opening a CSV in Excel</li></ul></section>
 <div class="wooa-orig-anchor"></div>
   <div class="tips-panel"><h3>💡 Tips</h3><ul>
     <li>EUC-KR: widely used in legacy Korean systems (government, banking, e-commerce)</li>
@@ -104,13 +119,7 @@
     <li>If auto-detect gives a wrong result, manually select the source encoding</li>
   </ul></div>
 
-  <div style="margin-top:24px;"><h2 style="font-size:1.1rem;font-weight:700;margin-bottom:16px;">FAQ</h2>
-    <div style="display:flex;flex-direction:column;gap:8px;">
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Why does Excel show garbled Korean characters?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">If a CSV is saved as UTF-8 without a BOM marker, Excel may misread it. Converting to UTF-8 here automatically adds the BOM so Excel reads it correctly.</p></details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Can auto-detection be wrong?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">Yes — short files or files with only ASCII characters may be detected incorrectly. Manually select the source encoding in that case.</p></details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Still garbled after conversion?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">Try a different source encoding. If no encoding works, the file itself may be corrupted.</p></details>
-    </div>
-  </div>
+  <div class="faq-section"><h2>FAQ</h2><details><summary>Which encodings are supported?</summary><p>UTF-8 (with or without BOM) and EUC-KR / CP949, which is common in Korean environments.</p></details><details><summary>Which encoding do I pick when Korean is broken?</summary><p>Usually set the source to EUC-KR (CP949) and the target to UTF-8. Choose the combination that shows correct Korean in the preview.</p></details><details><summary>How do I make it open cleanly in Excel?</summary><p>Save as UTF-8 with the BOM option. Excel auto-detects the encoding when a BOM is present.</p></details><details><summary>Is only the encoding changed, not the content?</summary><p>Yes. The characters and structure are identical; only how the file stores characters changes.</p></details><details><summary>Can it also convert UTF-8 to EUC-KR?</summary><p>Yes, for legacy systems that only accept EUC-KR. Characters not in EUC-KR (emoji, etc.) may be lost.</p></details><details><summary>Is my file uploaded to a server?</summary><p>No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment.</p></details></div>
 </div>
 <aside class="tool-sidebar"></aside>
 </div>

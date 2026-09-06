@@ -51,33 +51,15 @@
   <meta name="twitter:description" content="Convert CSV to print-ready PDF tables. Portrait/landscape, A4/Letter, striped or bordered styles. Long tables auto-split across pages with a repeating header. No server upload.">
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What happens if there are too many rows for one page?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The table automatically continues onto the next page, and the header row is repeated at the top of every page so column titles are always visible."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Will non-Latin characters like Korean or accented text render correctly?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. A Unicode font is embedded directly into the PDF, so text displays correctly on any device that opens the file."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Are my files uploaded to the internet?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. All processing happens entirely in your browser and files are never sent to a server. There's no risk of personal or sensitive data leaking, so it's safe to use even in corporate security environments."
-      }
-    }
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"What if there are too many rows for one page?","acceptedAnswer":{"@type":"Answer","text":"The table is paginated and the header row is reprinted at the top of each page so any page is readable on its own."}},
+    {"@type":"Question","name":"Do non-ASCII characters render correctly?","acceptedAnswer":{"@type":"Answer","text":"A font covering the required characters is embedded in the PDF, so text and symbols print correctly without installing fonts."}},
+    {"@type":"Question","name":"What if there are too many columns to fit across?","acceptedAnswer":{"@type":"Answer","text":"Switch to landscape for more columns. If it still overflows, column widths shrink automatically; for very wide tables, pick just the columns you need first."}},
+    {"@type":"Question","name":"Can I add a title or date?","acceptedAnswer":{"@type":"Answer","text":"A title you enter appears at the top. Put the date in the filename or a line above the table for easier tracking."}},
+    {"@type":"Question","name":"What about line breaks inside a cell?","acceptedAnswer":{"@type":"Answer","text":"Line breaks inside cells are kept and the row height grows to fit."}},
+    {"@type":"Question","name":"Is my file uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment."}}
   ]
 }
 </script>
@@ -148,6 +130,7 @@
     <a href="csv-stats.html" class="related-card"><span class="related-icon">📉</span><span>CSV Statistics</span></a>
   </div>
 </div>
+<section class="tool-guide"><h2>How to use CSV → PDF Table Converter</h2><ol><li>Upload a CSV file to see a table preview.</li><li>Set the page orientation (portrait/landscape) and a title.</li><li>Click "Download PDF"; long tables are paginated automatically with the header repeated on each page.</li></ol><h3>When it helps</h3><ul><li>Printing a data table for a meeting or approval packet</li><li>Archiving or emailing an invoice, inventory, or roster as a PDF</li><li>Getting a clean table PDF without fiddling with Excel print settings</li><li>Sharing data as a fixed, hard-to-edit final version</li></ul></section>
 <div class="wooa-orig-anchor"></div>
   <div class="tips-panel"><h3>💡 Tips</h3><ul>
     <li>Column widths are distributed automatically based on content length. Very long values are truncated with an ellipsis (…)</li>
@@ -155,13 +138,7 @@
     <li>The first PDF generation downloads and embeds the font, so it may take a few seconds</li>
   </ul></div>
 
-  <div style="margin-top:24px;"><h2 style="font-size:1.1rem;font-weight:700;margin-bottom:16px;">FAQ</h2>
-    <div style="display:flex;flex-direction:column;gap:8px;">
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">What happens if there are too many rows for one page?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">The table automatically continues onto the next page, and the header row is repeated at the top of every page.</p></details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Will non-Latin characters render correctly?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">Yes. A Unicode font is embedded directly into the PDF, so text displays correctly on any device.</p></details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Are my files uploaded to the internet?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">No. All processing happens entirely in your browser and files are never sent to a server.</p></details>
-    </div>
-  </div>
+  <div class="faq-section"><h2>FAQ</h2><details><summary>What if there are too many rows for one page?</summary><p>The table is paginated and the header row is reprinted at the top of each page so any page is readable on its own.</p></details><details><summary>Do non-ASCII characters render correctly?</summary><p>A font covering the required characters is embedded in the PDF, so text and symbols print correctly without installing fonts.</p></details><details><summary>What if there are too many columns to fit across?</summary><p>Switch to landscape for more columns. If it still overflows, column widths shrink automatically; for very wide tables, pick just the columns you need first.</p></details><details><summary>Can I add a title or date?</summary><p>A title you enter appears at the top. Put the date in the filename or a line above the table for easier tracking.</p></details><details><summary>What about line breaks inside a cell?</summary><p>Line breaks inside cells are kept and the row height grows to fit.</p></details><details><summary>Is my file uploaded to a server?</summary><p>No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment.</p></details></div>
 </div>
 <aside class="tool-sidebar"></aside>
 </div>

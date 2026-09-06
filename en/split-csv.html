@@ -27,6 +27,20 @@
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CSV File Splitter","url":"https://wooasheet.wooahouse.com/en/split-csv.html","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"How can it split?","acceptedAnswer":{"@type":"Answer","text":"Choose rows-per-file, or split the whole file evenly into N files."}},
+    {"@type":"Question","name":"Does each piece include the header?","acceptedAnswer":{"@type":"Answer","text":"Yes. The original header is copied to the first row of every chunk so each one stands alone."}},
+    {"@type":"Question","name":"How is the result saved?","acceptedAnswer":{"@type":"Answer","text":"The split files are compressed into one ZIP. Unzip it to get numbered CSVs."}},
+    {"@type":"Question","name":"Can I split by a column value (e.g. region)?","acceptedAnswer":{"@type":"Answer","text":"Currently it splits by row count or file count. To split by value, first extract each value's rows with the filter tool."}},
+    {"@type":"Question","name":"Is row order preserved?","acceptedAnswer":{"@type":"Answer","text":"Yes. It cuts from the top in the original order."}},
+    {"@type":"Question","name":"Is my file uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment."}}
+  ]
+}
+</script>
 <style>
   .lang-switcher{display:flex;align-items:center;gap:4px;}
   .lang-switcher a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:0.8rem;font-weight:600;padding:3px 8px;border-radius:12px;transition:background 0.15s;}
@@ -87,6 +101,7 @@
     <a href="csv-stats.html" class="related-card"><span class="related-icon">📉</span><span>CSV Statistics</span></a>
   </div>
 </div>
+<section class="tool-guide"><h2>How to use Split CSV File</h2><ol><li>Upload the CSV file to split.</li><li>Specify rows per file (e.g. 1000) or the number of output files.</li><li>The split files are bundled into a ZIP for a single download, each with the header included.</li></ol><h3>When it helps</h3><ul><li>Feeding a large dataset into a system with upload size or row limits in parts</li><li>Breaking a large CSV into pieces small enough to open in Excel</li><li>Dividing work among several people</li><li>Splitting a bulk-send list into batches</li></ul></section>
 <div class="wooa-orig-anchor"></div>
   <div class="tips-panel"><h3>💡 Tips</h3><ul>
     <li>Splitting into 1,000 rows per file works well for most systems</li>
@@ -94,13 +109,7 @@
     <li>Files are named: originalname_001.csv, originalname_002.csv, etc.</li>
   </ul></div>
 
-  <div style="margin-top:24px;"><h2 style="font-size:1.1rem;font-weight:700;margin-bottom:16px;">FAQ</h2>
-    <div style="display:flex;flex-direction:column;gap:8px;">
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">How many rows per file is recommended?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">Excel supports up to 1,048,576 rows. Splitting into 1,000–10,000 rows per file is generally recommended.</p></details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">How do I open the ZIP file?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">On Windows, open it directly in File Explorer. On Mac, double-click to extract.</p></details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Is the original file kept?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">Yes. Your original file is not changed. Only the split result is downloaded.</p></details>
-    </div>
-  </div>
+  <div class="faq-section"><h2>FAQ</h2><details><summary>How can it split?</summary><p>Choose rows-per-file, or split the whole file evenly into N files.</p></details><details><summary>Does each piece include the header?</summary><p>Yes. The original header is copied to the first row of every chunk so each one stands alone.</p></details><details><summary>How is the result saved?</summary><p>The split files are compressed into one ZIP. Unzip it to get numbered CSVs.</p></details><details><summary>Can I split by a column value (e.g. region)?</summary><p>Currently it splits by row count or file count. To split by value, first extract each value's rows with the filter tool.</p></details><details><summary>Is row order preserved?</summary><p>Yes. It cuts from the top in the original order.</p></details><details><summary>Is my file uploaded to a server?</summary><p>No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment.</p></details></div>
 </div>
 <aside class="tool-sidebar"></aside>
 </div>

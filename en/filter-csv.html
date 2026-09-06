@@ -26,6 +26,20 @@
 <link rel="stylesheet" href="../css/style.css">
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CSV Row Filter","url":"https://wooasheet.wooahouse.com/en/filter-csv.html","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Can I set several conditions?","acceptedAnswer":{"@type":"Answer","text":"Yes. Combine conditions with AND (all must match) or OR (any match)."}},
+    {"@type":"Question","name":"Does \"contains\" do partial matching?","acceptedAnswer":{"@type":"Answer","text":"Yes. On text columns you can match rows that contain a word, or that start or end with a string."}},
+    {"@type":"Question","name":"Do numeric and date comparisons (>=, <=) work?","acceptedAnswer":{"@type":"Answer","text":"Yes. Numeric columns support greater/less/range, and standard-format dates support before/after a given date."}},
+    {"@type":"Question","name":"Can I keep the rows that do NOT match instead?","acceptedAnswer":{"@type":"Answer","text":"Turn on the \"rows that do not match\" option to invert the result."}},
+    {"@type":"Question","name":"Is the original order preserved?","acceptedAnswer":{"@type":"Answer","text":"Yes. Filtering only selects rows; the order stays as in the source."}},
+    {"@type":"Question","name":"Is my file uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment."}}
+  ]
+}
+</script>
 <style>
   .lang-switcher{display:flex;align-items:center;gap:4px;}
   .lang-switcher a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:0.8rem;font-weight:600;padding:3px 8px;border-radius:12px;transition:background 0.15s;}
@@ -105,6 +119,12 @@
     <a href="column-picker.html" class="related-card"><span class="related-icon">🗂️</span><span>Select & Reorder Columns</span></a>
   </div>
 </div>
+<section class="tool-guide"><h2>How to use Filter CSV Rows</h2><ol><li>Upload a CSV file.</li><li>Set a condition — column, operator (equals, contains, greater than, etc.), and comparison value.</li><li>Download the rows that match. Add more conditions to narrow further.</li></ol><h3>When it helps</h3><ul><li>Pulling only a certain region, period, or amount-over threshold from all orders</li><li>Extracting members of a certain tier or join year from a list</li><li>Selecting only error rows (status starting with 4 or 5) from a log</li><li>Slicing out just the part of a large dataset you need for analysis</li></ul><h3>Example</h3><div class="example-grid"><div><h4>Input</h4><pre>name,city,age
+Alice,NYC,30
+Bob,LA,25
+Cara,NYC,41</pre></div><div><h4>Output (city=NYC)</h4><pre>name,city,age
+Alice,NYC,30
+Cara,NYC,41</pre></div></div></section>
 <div class="wooa-orig-anchor"></div>
   <div class="tips-panel"><h3>💡 Tips</h3><ul>
     <li>Use numeric conditions (greater/less than) only on columns with numeric values</li>
@@ -112,13 +132,7 @@
     <li>The header row is always preserved in the output</li>
   </ul></div>
 
-  <div style="margin-top:24px;"><h2 style="font-size:1.1rem;font-weight:700;margin-bottom:16px;">FAQ</h2>
-    <div style="display:flex;flex-direction:column;gap:8px;">
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Can I apply multiple conditions at once?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">Currently only a single condition is supported. For complex multi-condition filtering, use the Spreadsheet Editor.</p></details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">How are empty cells handled?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">Empty cells are treated as empty strings (""). Use the "Equals" condition with an empty value to extract rows with blank cells.</p></details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Is the original file modified?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">No. The original file is never changed. Only the filtered result is saved as a new file.</p></details>
-    </div>
-  </div>
+  <div class="faq-section"><h2>FAQ</h2><details><summary>Can I set several conditions?</summary><p>Yes. Combine conditions with AND (all must match) or OR (any match).</p></details><details><summary>Does "contains" do partial matching?</summary><p>Yes. On text columns you can match rows that contain a word, or that start or end with a string.</p></details><details><summary>Do numeric and date comparisons (>=, <=) work?</summary><p>Yes. Numeric columns support greater/less/range, and standard-format dates support before/after a given date.</p></details><details><summary>Can I keep the rows that do NOT match instead?</summary><p>Turn on the "rows that do not match" option to invert the result.</p></details><details><summary>Is the original order preserved?</summary><p>Yes. Filtering only selects rows; the order stays as in the source.</p></details><details><summary>Is my file uploaded to a server?</summary><p>No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment.</p></details></div>
 </div>
 <aside class="tool-sidebar"></aside>
 </div>

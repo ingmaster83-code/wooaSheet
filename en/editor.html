@@ -29,6 +29,20 @@
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/hyperformula@2.6.0/dist/hyperformula.full.min.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Spreadsheet Editor","url":"https://wooasheet.wooahouse.com/en/editor.html","applicationCategory":"BusinessApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Can I edit a CSV or Excel file like a spreadsheet?","acceptedAnswer":{"@type":"Answer","text":"Yes. Cell editing, inserting/removing rows and columns, column sorting, and a right-click menu all work in the browser."}},
+    {"@type":"Question","name":"Which formulas are supported?","acceptedAnswer":{"@type":"Answer","text":"The HyperFormula engine supports 380+ Excel-compatible functions including SUM, AVERAGE, IF, VLOOKUP, INDEX/MATCH, and COUNTIF, with automatic recalculation when references change."}},
+    {"@type":"Question","name":"What formats can I save to?","acceptedAnswer":{"@type":"Answer","text":"Both CSV and Excel (xlsx)."}},
+    {"@type":"Question","name":"Does it open large files?","acceptedAnswer":{"@type":"Answer","text":"Thousands of rows are smooth; tens of thousands or more may make scrolling and editing sluggish depending on your device."}},
+    {"@type":"Question","name":"Can I edit cell formatting like color or merges?","acceptedAnswer":{"@type":"Answer","text":"The tool centers on values and formula calculation, so formatting edits like color and merges are not offered. Finish formatting-heavy documents in Excel."}},
+    {"@type":"Question","name":"Is my file uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment."}}
+  ]
+}
+</script>
 <style>
 #htContainer{width:100%;}
 .handsontable{font-size:0.85rem;}
@@ -89,6 +103,7 @@
     <a href="csv-json.html" class="related-card"><span class="related-icon">📋</span><span>CSV ↔ JSON Converter</span></a>
   </div>
 </div>
+<section class="tool-guide"><h2>How to use Spreadsheet Editor</h2><ol><li>Start fresh in a blank sheet, or open a CSV or Excel file.</li><li>Click a cell to edit its value and enter Excel formulas like =SUM(A1:A10) or =VLOOKUP(...). Use the right-click menu to add or remove rows and columns.</li><li>When done, click "Save CSV" or "Save Excel" to download the file.</li></ol><h3>When it helps</h3><ul><li>Quickly editing a CSV without installing or logging into Excel or Google Sheets</li><li>Fixing a few cells in a file you received and sending it back</li><li>Editing a sensitive file locally without uploading it to the cloud</li><li>Transforming a table with formulas like VLOOKUP or IF</li></ul></section>
 <div class="wooa-orig-anchor"></div>
   <div class="tips-panel">
     <h3>💡 Supported Formulas</h3>
@@ -101,23 +116,7 @@
     </ul>
   </div>
 
-  <div style="margin-top:24px;">
-    <h2 style="font-size:1.1rem;font-weight:700;margin-bottom:16px;">FAQ</h2>
-    <div style="display:flex;flex-direction:column;gap:8px;">
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);">
-        <summary style="cursor:pointer;font-weight:600;">What formulas are supported?</summary>
-        <p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">Powered by HyperFormula, supporting 380+ functions including SUM, AVERAGE, IF, VLOOKUP, INDEX/MATCH, COUNT, MAX, and MIN.</p>
-      </details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);">
-        <summary style="cursor:pointer;font-weight:600;">Is there a file size limit?</summary>
-        <p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">Up to 10MB is supported. Very large files may be slow depending on your browser's performance.</p>
-      </details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);">
-        <summary style="cursor:pointer;font-weight:600;">Is my data stored on a server?</summary>
-        <p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">No. All processing happens entirely in your browser. Your files are never sent to any server.</p>
-      </details>
-    </div>
-  </div>
+  <div class="faq-section"><h2>FAQ</h2><details><summary>Can I edit a CSV or Excel file like a spreadsheet?</summary><p>Yes. Cell editing, inserting/removing rows and columns, column sorting, and a right-click menu all work in the browser.</p></details><details><summary>Which formulas are supported?</summary><p>The HyperFormula engine supports 380+ Excel-compatible functions including SUM, AVERAGE, IF, VLOOKUP, INDEX/MATCH, and COUNTIF, with automatic recalculation when references change.</p></details><details><summary>What formats can I save to?</summary><p>Both CSV and Excel (xlsx).</p></details><details><summary>Does it open large files?</summary><p>Thousands of rows are smooth; tens of thousands or more may make scrolling and editing sluggish depending on your device.</p></details><details><summary>Can I edit cell formatting like color or merges?</summary><p>The tool centers on values and formula calculation, so formatting edits like color and merges are not offered. Finish formatting-heavy documents in Excel.</p></details><details><summary>Is my file uploaded to a server?</summary><p>No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment.</p></details></div>
 </div>
 <aside class="tool-sidebar"></aside>
 </div>

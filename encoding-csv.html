@@ -46,26 +46,32 @@
     {
       "@type": "Question",
       "name": "어떤 인코딩을 지원하나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "UTF-8, UTF-8 BOM, EUC-KR, CP949 등 주요 인코딩을 지원합니다."
-      }
+      "acceptedAnswer": { "@type": "Answer", "text": "UTF-8(BOM 포함/미포함)과 한국어 환경에서 흔한 EUC-KR/CP949 간 변환을 지원합니다." }
     },
     {
       "@type": "Question",
-      "name": "한글 파일이 깨질 때 어떤 인코딩을 선택해야 하나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "EUC-KR 또는 CP949로 열기를 시도하거나, 저장 시 UTF-8 BOM을 선택하세요."
-      }
+      "name": "한글이 깨질 때 어떤 인코딩을 골라야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "보통 원본을 EUC-KR(CP949), 목표를 UTF-8로 두면 해결됩니다. 미리보기에서 한글이 정상으로 보이는 조합을 고르면 됩니다." }
     },
     {
       "@type": "Question",
-      "name": "파일이 서버에 저장되나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "아니요. 모든 처리는 브라우저 안에서만 이루어지며 파일은 서버로 전송되지 않습니다. 개인정보와 민감한 데이터가 외부로 유출될 걱정이 없으며, 기업 보안 환경에서도 안심하고 사용할 수 있습니다."
-      }
+      "name": "엑셀에서 열어도 안 깨지게 하려면요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "UTF-8 + BOM 옵션으로 저장하세요. BOM이 있으면 엑셀이 인코딩을 자동 인식합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "내용은 그대로이고 인코딩만 바뀌나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 글자·구조는 동일하고 파일에 글자를 저장하는 방식만 바뀝니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "반대로 UTF-8을 EUC-KR로도 바꿀 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. EUC-KR만 받는 구형 시스템을 위해 반대 방향 변환도 가능합니다. 단 EUC-KR에 없는 문자(이모지 등)는 손실될 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "파일이 인터넷에 업로드되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 처리는 브라우저 안에서만 이루어지며 파일은 서버로 전송되지 않습니다. 개인정보와 민감한 데이터가 외부로 유출될 걱정이 없으며, 기업 보안 환경에서도 안심하고 사용할 수 있습니다." }
     }
   ]
 }
@@ -128,8 +134,9 @@
     <a href="csv-sql.html" class="related-card"><span class="related-icon">🗄️</span><span>CSV → SQL</span></a>
   </div>
 </div>
+<section class="tool-guide"><h2>CSV 인코딩 변환 사용 방법</h2><ol><li>한글이 깨져 보이는 CSV 파일을 업로드합니다.</li><li>원본 인코딩(대개 EUC-KR/CP949)과 목표 인코딩(대개 UTF-8)을 선택합니다. 미리보기로 한글이 제대로 보이는지 확인합니다.</li><li>변환된 파일을 내려받습니다. UTF-8 저장 시 BOM을 포함해 엑셀에서도 바로 열립니다.</li></ol><h3>이럴 때 유용합니다</h3><ul><li>관공서·은행·쇼핑몰에서 받은 CSV를 열면 한글이 "¿¿¿"로 깨질 때</li><li>오래된 프로그램이 만든 CP949 파일을 최신 도구에서 쓸 때</li><li>UTF-8만 받는 시스템에 EUC-KR 파일을 올려야 할 때</li><li>엑셀에서 CSV를 열면 한글이 깨지는 문제를 근본적으로 해결할 때</li></ul></section>
 <div class="wooa-orig-anchor"></div>
-<div class="faq-section"><h2>자주 묻는 질문</h2><details><summary>어떤 인코딩을 지원하나요?</summary><p>UTF-8, UTF-8 BOM, EUC-KR, CP949 등 주요 인코딩을 지원합니다.</p></details><details><summary>한글 파일이 깨질 때 어떤 인코딩을 선택해야 하나요?</summary><p>EUC-KR 또는 CP949로 열기를 시도하거나, 저장 시 UTF-8 BOM을 선택하세요.</p></details><details><summary>파일이 서버에 저장되나요?</summary><p>아니요. 모든 처리는 브라우저 안에서만 이루어지며 파일은 서버로 전송되지 않습니다. 개인정보와 민감한 데이터가 외부로 유출될 걱정이 없으며, 기업 보안 환경에서도 안심하고 사용할 수 있습니다.</p></details></div>
+<div class="faq-section"><h2>자주 묻는 질문</h2><details><summary>어떤 인코딩을 지원하나요?</summary><p>UTF-8(BOM 포함/미포함)과 한국어 환경에서 흔한 EUC-KR/CP949 간 변환을 지원합니다.</p></details><details><summary>한글이 깨질 때 어떤 인코딩을 골라야 하나요?</summary><p>보통 원본을 EUC-KR(CP949), 목표를 UTF-8로 두면 해결됩니다. 미리보기에서 한글이 정상으로 보이는 조합을 고르면 됩니다.</p></details><details><summary>엑셀에서 열어도 안 깨지게 하려면요?</summary><p>UTF-8 + BOM 옵션으로 저장하세요. BOM이 있으면 엑셀이 인코딩을 자동 인식합니다.</p></details><details><summary>내용은 그대로이고 인코딩만 바뀌나요?</summary><p>네. 글자·구조는 동일하고 파일에 글자를 저장하는 방식만 바뀝니다.</p></details><details><summary>반대로 UTF-8을 EUC-KR로도 바꿀 수 있나요?</summary><p>네. EUC-KR만 받는 구형 시스템을 위해 반대 방향 변환도 가능합니다. 단 EUC-KR에 없는 문자(이모지 등)는 손실될 수 있습니다.</p></details><details><summary>파일이 인터넷에 업로드되나요?</summary><p>아니요. 모든 처리는 브라우저 안에서만 이루어지며 파일은 서버로 전송되지 않습니다. 개인정보와 민감한 데이터가 외부로 유출될 걱정이 없으며, 기업 보안 환경에서도 안심하고 사용할 수 있습니다.</p></details></div>
   <div class="tips-panel"><h3>💡 사용 팁</h3><ul>
     <li>EUC-KR: 구형 한국 시스템(국세청, 은행, 쇼핑몰)에서 많이 사용하는 인코딩</li>
     <li>UTF-8: 현대 표준 인코딩. 대부분의 프로그램과 호환됩니다</li>

@@ -45,33 +45,15 @@
   <meta name="twitter:description" content="Automatically cross-tabulate CSV data by row and column. Supports sum, average, count, max and min — a free Excel pivot table alternative in your browser. No server upload.">
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Can I nest multiple columns in rows or columns?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Currently the tool supports a simple pivot with one row field, one column field, and one value field."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What happens if the value column isn't numeric?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Sum, average, max and min only aggregate numeric values. Count works regardless of value type — it counts the number of matching rows."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Are my files uploaded to the internet?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. All processing happens entirely in your browser and files are never sent to a server. There's no risk of personal or sensitive data leaking, so it's safe to use even in corporate security environments."
-      }
-    }
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Can I nest multiple columns in rows or columns?","acceptedAnswer":{"@type":"Answer","text":"It currently supports a single row field and a single column field. For multiple dimensions, build a combined derived column first."}},
+    {"@type":"Question","name":"What if the value field is not numeric?","acceptedAnswer":{"@type":"Answer","text":"Sum and average only make sense for numeric columns; text columns can use \"count\" to tally how many entries there are."}},
+    {"@type":"Question","name":"How are empty combinations shown?","acceptedAnswer":{"@type":"Answer","text":"They are filled with 0 or left blank depending on the aggregation."}},
+    {"@type":"Question","name":"Are totals (grand total row/column) included?","acceptedAnswer":{"@type":"Answer","text":"Row and column totals are added at the edges of the result so you can see the overall size immediately."}},
+    {"@type":"Question","name":"Can the source be tens of thousands of rows?","acceptedAnswer":{"@type":"Answer","text":"Yes. Aggregation runs in the browser and handles tens of thousands of rows in a few seconds."}},
+    {"@type":"Question","name":"Is my file uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment."}}
   ]
 }
 </script>
@@ -149,6 +131,12 @@
     <a href="editor.html" class="related-card"><span class="related-icon">📊</span><span>Spreadsheet Editor</span></a>
   </div>
 </div>
+<section class="tool-guide"><h2>How to use CSV Pivot Table Generator</h2><ol><li>Upload a CSV file.</li><li>Pick the row field (e.g. region), the column field (e.g. month), and the value field to aggregate (e.g. sales).</li><li>Choose the aggregation (sum, average, count); the cross-tab is built and you download it as CSV.</li></ol><h3>When it helps</h3><ul><li>Summarizing data by two dimensions, like region x month sales</li><li>Aggregating survey results by question x answer value</li><li>Seeing counts by category or by owner at a glance</li><li>Replacing the Excel pivot table feature with no install or login</li></ul><h3>Example</h3><div class="example-grid"><div><h4>Input (sales.csv)</h4><pre>region,month,amount
+East,Jan,100
+East,Feb,120
+West,Jan,80</pre></div><div><h4>Output (region x month sum)</h4><pre>region,Jan,Feb
+East,100,120
+West,80,0</pre></div></div></section>
 <div class="wooa-orig-anchor"></div>
   <div class="tips-panel"><h3>💡 Tips</h3><ul>
     <li>Unlike CSV Statistics (simple per-column stats), this tool cross-tabulates by two dimensions — row and column</li>
@@ -156,13 +144,7 @@
     <li>The "Total" row/column is recalculated from all underlying values, not an average of averages</li>
   </ul></div>
 
-  <div style="margin-top:24px;"><h2 style="font-size:1.1rem;font-weight:700;margin-bottom:16px;">FAQ</h2>
-    <div style="display:flex;flex-direction:column;gap:8px;">
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Can I nest multiple columns in rows or columns?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">Currently the tool supports a simple pivot with one row field, one column field, and one value field.</p></details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">What happens if the value column isn't numeric?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">Sum, average, max and min only aggregate numeric values. Count works regardless of value type.</p></details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Are my files uploaded to the internet?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">No. All processing happens entirely in your browser and files are never sent to a server.</p></details>
-    </div>
-  </div>
+  <div class="faq-section"><h2>FAQ</h2><details><summary>Can I nest multiple columns in rows or columns?</summary><p>It currently supports a single row field and a single column field. For multiple dimensions, build a combined derived column first.</p></details><details><summary>What if the value field is not numeric?</summary><p>Sum and average only make sense for numeric columns; text columns can use "count" to tally how many entries there are.</p></details><details><summary>How are empty combinations shown?</summary><p>They are filled with 0 or left blank depending on the aggregation.</p></details><details><summary>Are totals (grand total row/column) included?</summary><p>Row and column totals are added at the edges of the result so you can see the overall size immediately.</p></details><details><summary>Can the source be tens of thousands of rows?</summary><p>Yes. Aggregation runs in the browser and handles tens of thousands of rows in a few seconds.</p></details><details><summary>Is my file uploaded to a server?</summary><p>No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment.</p></details></div>
 </div>
 <aside class="tool-sidebar"></aside>
 </div>

@@ -27,6 +27,20 @@
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CSV Chart Generator","url":"https://wooasheet.wooahouse.com/en/chart.html","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Which chart types are supported?","acceptedAnswer":{"@type":"Answer","text":"Bar, line, pie, and doughnut. Bar for comparing items, line for trends over time, pie/doughnut for shares."}},
+    {"@type":"Question","name":"Can I save the chart as an image?","acceptedAnswer":{"@type":"Answer","text":"Yes. Download the finished chart as a PNG to drop into a document, slide, or web page."}},
+    {"@type":"Question","name":"Can I plot multiple data series?","acceptedAnswer":{"@type":"Answer","text":"Bar and line charts let you pick several value columns to overlay as series."}},
+    {"@type":"Question","name":"Do non-ASCII labels and titles render correctly in the image?","acceptedAnswer":{"@type":"Answer","text":"Yes, they render and save correctly."}},
+    {"@type":"Question","name":"What if there is a lot of data?","acceptedAnswer":{"@type":"Answer","text":"Too many items make labels overlap, so filter to the top N or sort by value before charting."}},
+    {"@type":"Question","name":"Is my file uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment."}}
+  ]
+}
+</script>
 <style>
   .lang-switcher{display:flex;align-items:center;gap:4px;}
   .lang-switcher a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:0.8rem;font-weight:600;padding:3px 8px;border-radius:12px;transition:background 0.15s;}
@@ -104,6 +118,7 @@
     <a href="csv-json.html" class="related-card"><span class="related-icon">📋</span><span>CSV ↔ JSON Converter</span></a>
   </div>
 </div>
+<section class="tool-guide"><h2>How to use Chart Generator</h2><ol><li>Upload a CSV file or paste data.</li><li>Choose the chart type (bar, line, pie, doughnut) and the label column and value column.</li><li>Adjust colors and title, then click "Save as PNG" to download the image.</li></ol><h3>When it helps</h3><ul><li>Quickly making a simple chart for a report or presentation</li><li>Checking data visually without opening Excel or Google Sheets</li><li>Creating a data image for a blog or social post</li><li>Showing a monthly trend or a share-by-category breakdown at a glance</li></ul></section>
 <div class="wooa-orig-anchor"></div>
   <div class="tips-panel"><h3>💡 Tips</h3><ul>
     <li>The first row is treated as the header (column names)</li>
@@ -111,13 +126,7 @@
     <li>PNG download has a white background</li>
   </ul></div>
 
-  <div style="margin-top:24px;"><h2 style="font-size:1.1rem;font-weight:700;margin-bottom:16px;">FAQ</h2>
-    <div style="display:flex;flex-direction:column;gap:8px;">
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">What file formats are supported?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">CSV, XLSX, and XLS files are supported. Maximum file size is 10MB.</p></details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">How do I save the chart?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">Click "Save as PNG" to download a high-resolution PNG image of your chart.</p></details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Is my data sent to a server?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">No. All processing happens entirely in your browser. Your files are never sent to any external server.</p></details>
-    </div>
-  </div>
+  <div class="faq-section"><h2>FAQ</h2><details><summary>Which chart types are supported?</summary><p>Bar, line, pie, and doughnut. Bar for comparing items, line for trends over time, pie/doughnut for shares.</p></details><details><summary>Can I save the chart as an image?</summary><p>Yes. Download the finished chart as a PNG to drop into a document, slide, or web page.</p></details><details><summary>Can I plot multiple data series?</summary><p>Bar and line charts let you pick several value columns to overlay as series.</p></details><details><summary>Do non-ASCII labels and titles render correctly in the image?</summary><p>Yes, they render and save correctly.</p></details><details><summary>What if there is a lot of data?</summary><p>Too many items make labels overlap, so filter to the top N or sort by value before charting.</p></details><details><summary>Is my file uploaded to a server?</summary><p>No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment.</p></details></div>
 </div>
 <aside class="tool-sidebar"></aside>
 </div>

@@ -49,27 +49,33 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "행이 많아서 한 페이지에 안 들어가면 어떻게 되나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "자동으로 다음 페이지로 넘어가며, 표 헤더가 페이지마다 반복 출력되어 어느 페이지를 봐도 열 제목을 알 수 있습니다."
-      }
+      "name": "행이 많아 한 페이지에 안 들어가면 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "자동으로 페이지를 나누고, 새 페이지마다 헤더 행을 다시 인쇄해 어느 페이지를 봐도 열 의미를 알 수 있습니다." }
     },
     {
       "@type": "Question",
       "name": "한글이 깨지지 않나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "네. 한글 글꼴이 PDF에 포함되어 어떤 기기에서 열어도 한글이 그대로 표시됩니다."
-      }
+      "acceptedAnswer": { "@type": "Answer", "text": "한글 글꼴이 내장되어 PDF에 표시되므로 별도 폰트 설치 없이 한글·기호가 정상 출력됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "열이 많아 가로로 넘칠 때는요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "용지 방향을 가로로 바꾸면 더 많은 열이 들어갑니다. 그래도 넘치면 열 너비가 자동 축소되며, 아주 넓은 표는 필요한 열만 먼저 골라내는 것이 좋습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "표에 제목이나 날짜를 넣을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "제목을 입력하면 문서 상단에 표시됩니다. 생성일은 파일명이나 표 위 텍스트로 함께 넣어두면 관리에 편합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "셀 안에 줄바꿈이 있으면요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "셀 내 줄바꿈은 그대로 유지되며 행 높이가 자동으로 늘어납니다." }
     },
     {
       "@type": "Question",
       "name": "파일이 인터넷에 업로드되나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "아니요. 모든 처리는 브라우저 안에서만 이루어지며 파일은 서버로 전송되지 않습니다. 개인정보와 민감한 데이터가 외부로 유출될 걱정이 없으며, 기업 보안 환경에서도 안심하고 사용할 수 있습니다."
-      }
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 처리는 브라우저 안에서만 이루어지며 파일은 서버로 전송되지 않습니다. 개인정보와 민감한 데이터가 외부로 유출될 걱정이 없으며, 기업 보안 환경에서도 안심하고 사용할 수 있습니다." }
     }
   ]
 }
@@ -140,8 +146,9 @@
     <a href="csv-stats.html" class="related-card"><span class="related-icon">📉</span><span>CSV 통계 분석</span></a>
   </div>
 </div>
+<section class="tool-guide"><h2>CSV → PDF 표 변환 사용 방법</h2><ol><li>CSV 파일을 업로드하면 표 미리보기가 표시됩니다.</li><li>용지 방향(세로·가로)과 제목을 지정합니다.</li><li>"PDF 다운로드"를 누르면 표가 담긴 PDF가 생성되며, 행이 많으면 페이지가 자동으로 나뉘고 각 페이지에 헤더가 반복됩니다.</li></ol><h3>이럴 때 유용합니다</h3><ul><li>데이터 표를 인쇄해 회의·결재 자료로 배포할 때</li><li>거래명세·재고표·명단을 PDF로 보관하거나 이메일로 보낼 때</li><li>엑셀 인쇄 설정 없이 깔끔한 표 PDF가 필요할 때</li><li>수정이 어려운 확정본 형태로 데이터를 공유할 때</li></ul></section>
 <div class="wooa-orig-anchor"></div>
-<div class="faq-section"><h2>자주 묻는 질문</h2><details><summary>행이 많아서 한 페이지에 안 들어가면 어떻게 되나요?</summary><p>자동으로 다음 페이지로 넘어가며, 표 헤더가 페이지마다 반복 출력되어 어느 페이지를 봐도 열 제목을 알 수 있습니다.</p></details><details><summary>한글이 깨지지 않나요?</summary><p>네. 한글 글꼴이 PDF에 포함되어 어떤 기기에서 열어도 한글이 그대로 표시됩니다.</p></details><details><summary>파일이 인터넷에 업로드되나요?</summary><p>아니요. 모든 처리는 브라우저 안에서만 이루어지며 파일은 서버로 전송되지 않습니다. 개인정보와 민감한 데이터가 외부로 유출될 걱정이 없으며, 기업 보안 환경에서도 안심하고 사용할 수 있습니다.</p></details></div>
+<div class="faq-section"><h2>자주 묻는 질문</h2><details><summary>행이 많아 한 페이지에 안 들어가면 어떻게 되나요?</summary><p>자동으로 페이지를 나누고, 새 페이지마다 헤더 행을 다시 인쇄해 어느 페이지를 봐도 열 의미를 알 수 있습니다.</p></details><details><summary>한글이 깨지지 않나요?</summary><p>한글 글꼴이 내장되어 PDF에 표시되므로 별도 폰트 설치 없이 한글·기호가 정상 출력됩니다.</p></details><details><summary>열이 많아 가로로 넘칠 때는요?</summary><p>용지 방향을 가로로 바꾸면 더 많은 열이 들어갑니다. 그래도 넘치면 열 너비가 자동 축소되며, 아주 넓은 표는 필요한 열만 먼저 골라내는 것이 좋습니다.</p></details><details><summary>표에 제목이나 날짜를 넣을 수 있나요?</summary><p>제목을 입력하면 문서 상단에 표시됩니다. 생성일은 파일명이나 표 위 텍스트로 함께 넣어두면 관리에 편합니다.</p></details><details><summary>셀 안에 줄바꿈이 있으면요?</summary><p>셀 내 줄바꿈은 그대로 유지되며 행 높이가 자동으로 늘어납니다.</p></details><details><summary>파일이 인터넷에 업로드되나요?</summary><p>아니요. 모든 처리는 브라우저 안에서만 이루어지며 파일은 서버로 전송되지 않습니다. 개인정보와 민감한 데이터가 외부로 유출될 걱정이 없으며, 기업 보안 환경에서도 안심하고 사용할 수 있습니다.</p></details></div>
   <div class="tips-panel"><h3>💡 사용 팁</h3><ul>
     <li>열 너비는 데이터 길이에 맞춰 자동으로 배분됩니다. 너무 긴 값은 말줄임(…)으로 표시됩니다</li>
     <li>열이 많은 표는 "가로" 방향을 선택하면 더 넓게 표시됩니다</li>

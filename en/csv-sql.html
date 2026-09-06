@@ -31,6 +31,20 @@
 <link rel="stylesheet" href="../css/style.css">
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CSV to SQL Converter","url":"https://wooasheet.wooahouse.com/en/csv-sql.html","applicationCategory":"UtilitiesApplication","operatingSystem":"All","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Can I run the generated SQL directly?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is standard INSERT syntax that runs on MySQL, PostgreSQL, SQLite, and most databases. The table must already exist."}},
+    {"@type":"Question","name":"Can I change the table and column names?","acceptedAnswer":{"@type":"Answer","text":"You type the table name; column names come from the CSV header row. Edit the header to change column names."}},
+    {"@type":"Question","name":"How are single quotes in values handled?","acceptedAnswer":{"@type":"Answer","text":"Single quotes inside values are doubled ('') automatically to prevent syntax errors and injection."}},
+    {"@type":"Question","name":"Are numbers emitted without quotes?","acceptedAnswer":{"@type":"Answer","text":"Values that look like plain integers or decimals are emitted unquoted; everything else is quoted. The literal string NULL becomes the keyword NULL."}},
+    {"@type":"Question","name":"Won't one statement get too long with many rows?","acceptedAnswer":{"@type":"Answer","text":"Set a batch size and the tool splits the output into multiple INSERT statements every N rows. 100–500 is a good range."}},
+    {"@type":"Question","name":"Is my file uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment."}}
+  ]
+}
+</script>
 <style>
   .lang-switcher{display:flex;align-items:center;gap:4px;}
   .lang-switcher a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:0.8rem;font-weight:600;padding:3px 8px;border-radius:12px;transition:background 0.15s;}
@@ -118,6 +132,11 @@
     <a href="csv-markdown.html" class="related-card"><span class="related-icon">📝</span><span>CSV → Markdown Table</span></a>
   </div>
 </div>
+<section class="tool-guide"><h2>How to use CSV → SQL Converter</h2><ol><li>Upload a CSV file; the first row is used as the column names.</li><li>Set the target table name, the INSERT type (plain / INSERT IGNORE / REPLACE), and the batch size.</li><li>Copy the generated INSERT statements into your DB client or migration script.</li></ol><h3>When it helps</h3><ul><li>Loading initial data received as a spreadsheet into a development database</li><li>Quickly building seed data for testing</li><li>Exporting part of production data as CSV and moving it to another database</li><li>Needing example INSERT statements for a code review or documentation</li></ul><h3>Example</h3><div class="example-grid"><div><h4>Input (CSV)</h4><pre>id,name,price
+1,Coffee,4.5
+2,Latte,5.0</pre></div><div><h4>Output (SQL)</h4><pre>INSERT INTO products (id, name, price) VALUES
+(1, 'Coffee', 4.5),
+(2, 'Latte', 5.0);</pre></div></div></section>
 <div class="wooa-orig-anchor"></div>
   <div class="tips-panel"><h3>💡 Tips</h3><ul>
     <li>The first row is used as column names. English column names are recommended.</li>
@@ -127,13 +146,7 @@
     <li>Single quotes inside values are automatically escaped as <code>''</code>.</li>
   </ul></div>
 
-  <div style="margin-top:24px;"><h2 style="font-size:1.1rem;font-weight:700;margin-bottom:16px;">FAQ</h2>
-    <div style="display:flex;flex-direction:column;gap:8px;">
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">How are numbers and strings distinguished?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">If a cell value consists only of digits, it's treated as a number. Otherwise it's treated as a string wrapped in single quotes.</p></details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Can I process large CSV files?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">Processing happens in your browser's memory, so tens of thousands of rows are supported. Very large files depend on your device's performance.</p></details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Is my file uploaded to a server?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">No. All conversion happens entirely in your browser.</p></details>
-    </div>
-  </div>
+  <div class="faq-section"><h2>FAQ</h2><details><summary>Can I run the generated SQL directly?</summary><p>Yes. It is standard INSERT syntax that runs on MySQL, PostgreSQL, SQLite, and most databases. The table must already exist.</p></details><details><summary>Can I change the table and column names?</summary><p>You type the table name; column names come from the CSV header row. Edit the header to change column names.</p></details><details><summary>How are single quotes in values handled?</summary><p>Single quotes inside values are doubled ('') automatically to prevent syntax errors and injection.</p></details><details><summary>Are numbers emitted without quotes?</summary><p>Values that look like plain integers or decimals are emitted unquoted; everything else is quoted. The literal string NULL becomes the keyword NULL.</p></details><details><summary>Won't one statement get too long with many rows?</summary><p>Set a batch size and the tool splits the output into multiple INSERT statements every N rows. 100–500 is a good range.</p></details><details><summary>Is my file uploaded to a server?</summary><p>No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment.</p></details></div>
 </div>
 <aside class="tool-sidebar"></aside>
 </div>

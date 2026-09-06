@@ -26,6 +26,20 @@
 <link rel="stylesheet" href="../css/style.css">
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CSV to HTML Table Converter","url":"https://wooasheet.wooahouse.com/en/csv-html.html","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Can I use the generated table on my site right away?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is standard &lt;table&gt; markup that renders in any web page or CMS. Setting a class name links it to your existing stylesheet."}},
+    {"@type":"Question","name":"Can it export with styling (borders, colors)?","acceptedAnswer":{"@type":"Answer","text":"Turn on the inline-style option and basic borders and a header background are included as style attributes, so the table looks right even without a stylesheet."}},
+    {"@type":"Question","name":"Is it split into &lt;thead&gt; and &lt;tbody&gt;?","acceptedAnswer":{"@type":"Answer","text":"If you mark the first row as a header, it becomes &lt;th&gt; cells in &lt;thead&gt; and the rest goes in &lt;tbody&gt;, which helps accessibility and styling."}},
+    {"@type":"Question","name":"How are special characters like &lt;, &gt;, and &amp; handled?","acceptedAnswer":{"@type":"Answer","text":"They are automatically escaped to HTML entities so the table is not broken or interpreted as tags."}},
+    {"@type":"Question","name":"Is a very large table OK?","acceptedAnswer":{"@type":"Answer","text":"Thousands of rows convert fine, but dropping a huge table straight into a page can slow loading, so pair long tables with pagination or a scroll area."}},
+    {"@type":"Question","name":"Is my file uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment."}}
+  ]
+}
+</script>
 <style>
   .lang-switcher{display:flex;align-items:center;gap:4px;}
   .lang-switcher a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:0.8rem;font-weight:600;padding:3px 8px;border-radius:12px;transition:background 0.15s;}
@@ -146,6 +160,15 @@ Carol,28,Marketer"></textarea>
     <a href="csv-markdown.html" class="related-card"><span class="related-icon">📝</span><span>CSV → Markdown Table</span></a>
   </div>
 </div>
+<section class="tool-guide"><h2>How to use CSV → HTML Table Converter</h2><ol><li>Upload a CSV file or paste table data into the text box.</li><li>Set whether the first row is a header, the table class name, and whether to include inline styles.</li><li>Copy the generated &lt;table&gt; HTML and paste it into your web page, CMS, or email.</li></ol><h3>When it helps</h3><ul><li>Publishing a price or spec table from a spreadsheet onto a blog or company site</li><li>Inserting a static table into a WordPress or Tistory post without a plugin</li><li>Producing table markup for an HTML email</li><li>Quickly generating dummy table markup during development</li></ul><h3>Example</h3><div class="example-grid"><div><h4>Input (CSV)</h4><pre>product,price,stock
+Keyboard,39,12
+Mouse,19,30</pre></div><div><h4>Output (HTML)</h4><pre><table class="data">
+  <thead><tr><th>product</th><th>price</th><th>stock</th></tr></thead>
+  <tbody>
+    <tr><td>Keyboard</td><td>39</td><td>12</td></tr>
+    <tr><td>Mouse</td><td>19</td><td>30</td></tr>
+  </tbody>
+</table></pre></div></div></section>
 <div class="wooa-orig-anchor"></div>
   <div class="tips-panel"><h3>💡 Tips</h3><ul>
     <li>Enable <strong>Use first row as header</strong> to wrap the top row in &lt;thead&gt;</li>
@@ -154,14 +177,7 @@ Carol,28,Marketer"></textarea>
     <li>Excel (.xlsx) files are supported — just drag and drop</li>
   </ul></div>
 
-  <div style="margin-top:24px;"><h2 style="font-size:1.1rem;font-weight:700;margin-bottom:16px;">FAQ</h2>
-    <div style="display:flex;flex-direction:column;gap:8px;">
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Where can I use the generated HTML?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">You can paste the code into any blog, WordPress, Notion, or website with an HTML editor and the table will display immediately.</p></details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Can I upload Excel files?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">Yes. Upload .xlsx or .xls files and the tool automatically reads the first sheet and converts it.</p></details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Is my file uploaded to a server?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">No. All conversion happens in your browser. Nothing is sent to any server.</p></details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">My characters appear garbled — what do I do?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">Make sure your CSV file is saved in UTF-8 encoding. You can use the Encoding Converter tool to fix this.</p></details>
-    </div>
-  </div>
+  <div class="faq-section"><h2>FAQ</h2><details><summary>Can I use the generated table on my site right away?</summary><p>Yes. It is standard &lt;table&gt; markup that renders in any web page or CMS. Setting a class name links it to your existing stylesheet.</p></details><details><summary>Can it export with styling (borders, colors)?</summary><p>Turn on the inline-style option and basic borders and a header background are included as style attributes, so the table looks right even without a stylesheet.</p></details><details><summary>Is it split into &lt;thead&gt; and &lt;tbody&gt;?</summary><p>If you mark the first row as a header, it becomes &lt;th&gt; cells in &lt;thead&gt; and the rest goes in &lt;tbody&gt;, which helps accessibility and styling.</p></details><details><summary>How are special characters like &lt;, &gt;, and &amp; handled?</summary><p>They are automatically escaped to HTML entities so the table is not broken or interpreted as tags.</p></details><details><summary>Is a very large table OK?</summary><p>Thousands of rows convert fine, but dropping a huge table straight into a page can slow loading, so pair long tables with pagination or a scroll area.</p></details><details><summary>Is my file uploaded to a server?</summary><p>No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment.</p></details></div>
 </div>
 
 <aside class="tool-sidebar"></aside>

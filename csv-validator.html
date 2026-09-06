@@ -62,27 +62,33 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "유효성 검사 기준을 직접 설정할 수 있나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "열 타입(숫자, 날짜, 이메일 등), 필수 여부, 범위 등을 지정할 수 있습니다."
-      }
+      "name": "어떤 오류를 검출하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "행마다 열 개수가 다른 경우, 완전히 빈 행, 내용이 같은 중복 행, 헤더에 이름이 비어 있는 열 등을 찾아냅니다." }
     },
     {
       "@type": "Question",
-      "name": "오류가 있는 행을 별도 파일로 내보낼 수 있나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "네. 오류 행만 분리해 CSV로 저장할 수 있습니다."
-      }
+      "name": "오류 위치를 알려주나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 문제가 발견된 행 번호와 오류 유형을 함께 표시해 원본에서 바로 찾아 고칠 수 있습니다." }
     },
     {
       "@type": "Question",
-      "name": "파일이 서버에 저장되나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "아니요. 모든 처리는 브라우저 안에서만 이루어지며 파일은 서버로 전송되지 않습니다. 개인정보와 민감한 데이터가 외부로 유출될 걱정이 없으며, 기업 보안 환경에서도 안심하고 사용할 수 있습니다."
-      }
+      "name": "따옴표 안에 쉼표가 있는 경우도 올바르게 해석하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 표준 CSV 규칙에 따라 따옴표로 감싼 필드 안의 쉼표·줄바꿈은 구분자로 보지 않습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "오류가 있는 행만 따로 내보낼 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "검사 결과 목록에서 문제 행을 확인한 뒤, CSV 필터·빈 행 제거 도구로 해당 행을 정리할 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "인코딩 문제도 잡아주나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "한글이 깨져 보이면 인코딩 문제일 수 있습니다. CSV 인코딩 변환 도구로 UTF-8로 맞춘 뒤 다시 검사하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "파일이 인터넷에 업로드되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 처리는 브라우저 안에서만 이루어지며 파일은 서버로 전송되지 않습니다. 개인정보와 민감한 데이터가 외부로 유출될 걱정이 없으며, 기업 보안 환경에서도 안심하고 사용할 수 있습니다." }
     }
   ]
 }
@@ -123,8 +129,9 @@
     <a href="sort-csv.html" class="related-card"><span class="related-icon">🔀</span><span>CSV 정렬</span></a>
   </div>
 </div>
+<section class="tool-guide"><h2>CSV 유효성 검사기 사용 방법</h2><ol><li>검사할 CSV 파일을 업로드합니다.</li><li>열 수 불일치, 빈 행, 중복 행, 빈 헤더 등 항목을 자동으로 점검합니다.</li><li>문제가 있는 행 번호와 유형이 목록으로 표시되어, 원본 파일에서 해당 위치를 바로 수정할 수 있습니다.</li></ol><h3>이럴 때 유용합니다</h3><ul><li>업로드 시스템에서 "형식 오류"가 나는데 어디가 문제인지 찾을 때</li><li>수작업으로 편집한 CSV를 배포·제출 전에 점검할 때</li><li>외부에서 받은 데이터에 깨진 행이 섞여 있는지 확인할 때</li><li>프로그램에서 파싱 오류가 나는 CSV의 원인 행을 특정할 때</li></ul></section>
 <div class="wooa-orig-anchor"></div>
-<div class="faq-section"><h2>자주 묻는 질문</h2><details><summary>유효성 검사 기준을 직접 설정할 수 있나요?</summary><p>열 타입(숫자, 날짜, 이메일 등), 필수 여부, 범위 등을 지정할 수 있습니다.</p></details><details><summary>오류가 있는 행을 별도 파일로 내보낼 수 있나요?</summary><p>네. 오류 행만 분리해 CSV로 저장할 수 있습니다.</p></details><details><summary>파일이 서버에 저장되나요?</summary><p>아니요. 모든 처리는 브라우저 안에서만 이루어지며 파일은 서버로 전송되지 않습니다. 개인정보와 민감한 데이터가 외부로 유출될 걱정이 없으며, 기업 보안 환경에서도 안심하고 사용할 수 있습니다.</p></details></div>
+<div class="faq-section"><h2>자주 묻는 질문</h2><details><summary>어떤 오류를 검출하나요?</summary><p>행마다 열 개수가 다른 경우, 완전히 빈 행, 내용이 같은 중복 행, 헤더에 이름이 비어 있는 열 등을 찾아냅니다.</p></details><details><summary>오류 위치를 알려주나요?</summary><p>네. 문제가 발견된 행 번호와 오류 유형을 함께 표시해 원본에서 바로 찾아 고칠 수 있습니다.</p></details><details><summary>따옴표 안에 쉼표가 있는 경우도 올바르게 해석하나요?</summary><p>네. 표준 CSV 규칙에 따라 따옴표로 감싼 필드 안의 쉼표·줄바꿈은 구분자로 보지 않습니다.</p></details><details><summary>오류가 있는 행만 따로 내보낼 수 있나요?</summary><p>검사 결과 목록에서 문제 행을 확인한 뒤, CSV 필터·빈 행 제거 도구로 해당 행을 정리할 수 있습니다.</p></details><details><summary>인코딩 문제도 잡아주나요?</summary><p>한글이 깨져 보이면 인코딩 문제일 수 있습니다. CSV 인코딩 변환 도구로 UTF-8로 맞춘 뒤 다시 검사하세요.</p></details><details><summary>파일이 인터넷에 업로드되나요?</summary><p>아니요. 모든 처리는 브라우저 안에서만 이루어지며 파일은 서버로 전송되지 않습니다. 개인정보와 민감한 데이터가 외부로 유출될 걱정이 없으며, 기업 보안 환경에서도 안심하고 사용할 수 있습니다.</p></details></div>
   <div class="tips-panel"><h3>💡 검사 항목</h3><ul>
     <li><strong>빈 헤더</strong>: 첫 행(헤더)에 빈 열 이름이 있는지 확인</li>
     <li><strong>열 수 불일치</strong>: 헤더와 데이터 행의 열 수가 다른 경우 감지</li>

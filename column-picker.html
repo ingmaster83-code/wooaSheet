@@ -52,27 +52,33 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "열 순서를 변경할 수 있나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "네. 드래그로 열 순서를 바꾸거나 포함/제외 여부를 선택할 수 있습니다."
-      }
+      "name": "열 순서를 바꿀 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 목록에서 열을 드래그하면 결과 파일의 열 순서가 그대로 바뀝니다." }
     },
     {
       "@type": "Question",
-      "name": "특정 열 이름으로 검색해 선택할 수 있나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "열이 많은 경우 검색으로 빠르게 찾아 선택할 수 있습니다."
-      }
+      "name": "열 이름으로 검색해 고를 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "열이 많을 때 이름 일부를 입력해 해당 열을 빠르게 찾아 선택할 수 있습니다." }
     },
     {
       "@type": "Question",
-      "name": "파일이 서버에 저장되나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "아니요. 모든 처리는 브라우저 안에서만 이루어지며 파일은 서버로 전송되지 않습니다. 개인정보와 민감한 데이터가 외부로 유출될 걱정이 없으며, 기업 보안 환경에서도 안심하고 사용할 수 있습니다."
-      }
+      "name": "데이터 값은 그대로 유지되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 선택한 열의 값은 원본 그대로이며, 행 순서도 바뀌지 않습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "열 이름을 바꿀 수도 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "이 도구는 선택·재정렬에 집중합니다. 이름 변경이 필요하면 스프레드시트 편집기에서 헤더를 수정하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "한 열만 남길 수도 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 한 개만 선택하면 그 열만 담긴 단일 열 CSV가 만들어집니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "파일이 인터넷에 업로드되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 처리는 브라우저 안에서만 이루어지며 파일은 서버로 전송되지 않습니다. 개인정보와 민감한 데이터가 외부로 유출될 걱정이 없으며, 기업 보안 환경에서도 안심하고 사용할 수 있습니다." }
     }
   ]
 }
@@ -116,8 +122,11 @@
     <a href="sort-csv.html" class="related-card"><span class="related-icon">🔀</span><span>CSV 정렬</span></a>
   </div>
 </div>
+<section class="tool-guide"><h2>CSV 열 선택·재정렬 사용 방법</h2><ol><li>CSV 파일을 업로드하면 열 목록이 표시됩니다.</li><li>남길 열만 체크하고, 드래그해 원하는 순서로 배치합니다.</li><li>선택·정렬된 열만 담긴 CSV를 내려받습니다.</li></ol><h3>이럴 때 유용합니다</h3><ul><li>민감한 열(주민번호·연락처)을 빼고 공유용 파일을 만들 때</li><li>수십 개 열 중 분석·보고에 필요한 몇 개만 추릴 때</li><li>다른 시스템이 요구하는 열 순서에 맞춰 재배치할 때</li><li>불필요한 열을 없애 파일을 가볍게 만들 때</li></ul><h3>변환 예시</h3><div class="example-grid"><div><h4>입력</h4><pre>id,name,phone,city
+1,홍길동,010-1111,서울</pre></div><div><h4>출력 (name, city만)</h4><pre>name,city
+홍길동,서울</pre></div></div></section>
 <div class="wooa-orig-anchor"></div>
-<div class="faq-section"><h2>자주 묻는 질문</h2><details><summary>열 순서를 변경할 수 있나요?</summary><p>네. 드래그로 열 순서를 바꾸거나 포함/제외 여부를 선택할 수 있습니다.</p></details><details><summary>특정 열 이름으로 검색해 선택할 수 있나요?</summary><p>열이 많은 경우 검색으로 빠르게 찾아 선택할 수 있습니다.</p></details><details><summary>파일이 서버에 저장되나요?</summary><p>아니요. 모든 처리는 브라우저 안에서만 이루어지며 파일은 서버로 전송되지 않습니다. 개인정보와 민감한 데이터가 외부로 유출될 걱정이 없으며, 기업 보안 환경에서도 안심하고 사용할 수 있습니다.</p></details></div>
+<div class="faq-section"><h2>자주 묻는 질문</h2><details><summary>열 순서를 바꿀 수 있나요?</summary><p>네. 목록에서 열을 드래그하면 결과 파일의 열 순서가 그대로 바뀝니다.</p></details><details><summary>열 이름으로 검색해 고를 수 있나요?</summary><p>열이 많을 때 이름 일부를 입력해 해당 열을 빠르게 찾아 선택할 수 있습니다.</p></details><details><summary>데이터 값은 그대로 유지되나요?</summary><p>네. 선택한 열의 값은 원본 그대로이며, 행 순서도 바뀌지 않습니다.</p></details><details><summary>열 이름을 바꿀 수도 있나요?</summary><p>이 도구는 선택·재정렬에 집중합니다. 이름 변경이 필요하면 스프레드시트 편집기에서 헤더를 수정하세요.</p></details><details><summary>한 열만 남길 수도 있나요?</summary><p>네. 한 개만 선택하면 그 열만 담긴 단일 열 CSV가 만들어집니다.</p></details><details><summary>파일이 인터넷에 업로드되나요?</summary><p>아니요. 모든 처리는 브라우저 안에서만 이루어지며 파일은 서버로 전송되지 않습니다. 개인정보와 민감한 데이터가 외부로 유출될 걱정이 없으며, 기업 보안 환경에서도 안심하고 사용할 수 있습니다.</p></details></div>
   <div class="tips-panel"><h3>💡 사용 팁</h3><ul>
     <li>체크박스로 포함할 열을 선택하고, 드래그로 열 순서를 바꿀 수 있습니다</li>
     <li>대용량 CSV에서 필요한 열만 추출할 때 유용합니다</li>

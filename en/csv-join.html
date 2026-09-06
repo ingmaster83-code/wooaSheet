@@ -39,33 +39,15 @@
   <meta name="twitter:description" content="Match two CSV files by a common key column and combine them side by side — a free alternative to Excel VLOOKUP and INDEX-MATCH. Supports Left, Inner, Right and Full Join. No server upload.">
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Can I match files even if the column names differ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. You can select the matching key column separately for each file, so the two files can be matched even if the column names are different."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What happens if the key column has duplicate values?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "If the key column in either file has duplicate values, every matching combination is generated as a separate result row, so the total row count can increase. The tool automatically checks for duplicates after upload and warns you."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Are my files uploaded to the internet?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. All processing happens entirely in your browser and files are never sent to a server. There's no risk of personal or sensitive data leaking, so it's safe to use even in corporate security environments."
-      }
-    }
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Can the key columns have different names?","acceptedAnswer":{"@type":"Answer","text":"Yes. You choose a key column in each file separately, so one can be \"member_id\" and the other \"uid\"."}},
+    {"@type":"Question","name":"What if a key value is duplicated?","acceptedAnswer":{"@type":"Answer","text":"If the right file has the same key more than once, a row is produced for each combination, which can increase the result row count. Prefer unique keys."}},
+    {"@type":"Question","name":"What about keys that exist on the left but not the right?","acceptedAnswer":{"@type":"Answer","text":"With a left join the row is kept and the columns from the right are left blank. With \"matched only\" the row is dropped."}},
+    {"@type":"Question","name":"How is this different from Excel VLOOKUP?","acceptedAnswer":{"@type":"Answer","text":"No formulas to set up, you can pull in several columns at once, and it does not slow down on large data from formula recalculation."}},
+    {"@type":"Question","name":"What if column names collide?","acceptedAnswer":{"@type":"Answer","text":"Columns brought in from the right that share a name are given a suffix so they stay distinct."}},
+    {"@type":"Question","name":"Is my file uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment."}}
   ]
 }
 </script>
@@ -165,6 +147,13 @@
     <a href="editor.html" class="related-card"><span class="related-icon">📊</span><span>Spreadsheet Editor</span></a>
   </div>
 </div>
+<section class="tool-guide"><h2>How to use CSV Match / Join</h2><ol><li>Upload the left (base) CSV and the right CSV that holds the extra columns.</li><li>Pick the key column in each file to match on (e.g. member ID, product code).</li><li>Choose the join type (keep all left rows / only matched rows) and download the result.</li></ol><h3>When it helps</h3><ul><li>Attaching member info (name, tier) to an order list — a VLOOKUP replacement</li><li>Filling in product names and categories on sales data that only has product codes</li><li>Combining two rosters that different teams maintain, keyed by employee ID</li><li>Joining survey responses with participant info by email</li></ul><h3>Example</h3><div class="example-grid"><div><h4>Left (orders.csv)</h4><pre>order,uid
+A1,u01
+A2,u02</pre></div><div><h4>Result (join on uid)</h4><pre>order,uid,name
+A1,u01,Alice
+A2,u02,Bob
+
+(right users.csv: uid,name)</pre></div></div></section>
 <div class="wooa-orig-anchor"></div>
   <div class="tips-panel"><h3>💡 Tips</h3><ul>
     <li>This is different from CSV Merge (stacking files on top of each other) — this tool combines two files side by side by a common key column</li>
@@ -172,13 +161,7 @@
     <li>Large files with tens of thousands of rows are processed in a Web Worker so the page never freezes</li>
   </ul></div>
 
-  <div style="margin-top:24px;"><h2 style="font-size:1.1rem;font-weight:700;margin-bottom:16px;">FAQ</h2>
-    <div style="display:flex;flex-direction:column;gap:8px;">
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Can I match files even if the column names differ?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">Yes. You can select the matching key column separately for each file, so the files can be matched even if the column names are different.</p></details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">What happens if the key column has duplicate values?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">If the key column in either file has duplicate values, every matching combination is generated as a separate result row, increasing the total row count. The tool checks for duplicates automatically after upload.</p></details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Are my files uploaded to the internet?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">No. All processing happens entirely in your browser and files are never sent to a server.</p></details>
-    </div>
-  </div>
+  <div class="faq-section"><h2>FAQ</h2><details><summary>Can the key columns have different names?</summary><p>Yes. You choose a key column in each file separately, so one can be "member_id" and the other "uid".</p></details><details><summary>What if a key value is duplicated?</summary><p>If the right file has the same key more than once, a row is produced for each combination, which can increase the result row count. Prefer unique keys.</p></details><details><summary>What about keys that exist on the left but not the right?</summary><p>With a left join the row is kept and the columns from the right are left blank. With "matched only" the row is dropped.</p></details><details><summary>How is this different from Excel VLOOKUP?</summary><p>No formulas to set up, you can pull in several columns at once, and it does not slow down on large data from formula recalculation.</p></details><details><summary>What if column names collide?</summary><p>Columns brought in from the right that share a name are given a suffix so they stay distinct.</p></details><details><summary>Is my file uploaded to a server?</summary><p>No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment.</p></details></div>
 </div>
 <aside class="tool-sidebar"></aside>
 </div>

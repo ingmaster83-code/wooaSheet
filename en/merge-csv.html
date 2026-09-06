@@ -26,6 +26,20 @@
 <link rel="stylesheet" href="../css/style.css">
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CSV File Merger","url":"https://wooasheet.wooahouse.com/en/merge-csv.html","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Can I merge files with different column layouts?","acceptedAnswer":{"@type":"Answer","text":"Yes. Columns are matched by name, and a column present in only some files is filled with blanks for the other rows."}},
+    {"@type":"Question","name":"Can I mark which file each row came from?","acceptedAnswer":{"@type":"Answer","text":"There is an option to add a column with the source filename so you can tell rows apart after merging."}},
+    {"@type":"Question","name":"Can merging create duplicate rows?","acceptedAnswer":{"@type":"Answer","text":"If the same data is in several files, duplicates appear. Follow up with the duplicate-row removal tool."}},
+    {"@type":"Question","name":"Are files joined in order?","acceptedAnswer":{"@type":"Answer","text":"Yes. They are concatenated top to bottom in the order you uploaded them."}},
+    {"@type":"Question","name":"How many files can I merge at once?","acceptedAnswer":{"@type":"Answer","text":"There is no count limit; larger total size just takes longer to process."}},
+    {"@type":"Question","name":"Is my file uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment."}}
+  ]
+}
+</script>
 <style>
   .lang-switcher{display:flex;align-items:center;gap:4px;}
   .lang-switcher a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:0.8rem;font-weight:600;padding:3px 8px;border-radius:12px;transition:background 0.15s;}
@@ -87,6 +101,15 @@
     <a href="csv-stats.html" class="related-card"><span class="related-icon">📉</span><span>CSV Statistics</span></a>
   </div>
 </div>
+<section class="tool-guide"><h2>How to use Merge CSV Files</h2><ol><li>Select several CSV or Excel files at once and upload them.</li><li>Files with the same column layout are stacked directly; different layouts are aligned by column name.</li><li>Download the merged result as a single CSV.</li></ol><h3>When it helps</h3><ul><li>Combining monthly or per-branch sales files into one yearly dataset</li><li>Consolidating rosters that several people wrote separately</li><li>Reassembling data chunks that were downloaded in parts</li><li>Gathering many survey result files of the same format into one</li></ul><h3>Example</h3><div class="example-grid"><div><h4>a.csv + b.csv</h4><pre>a.csv:
+name,score
+Alice,90
+
+b.csv:
+name,score
+Bob,85</pre></div><div><h4>Merged result</h4><pre>name,score
+Alice,90
+Bob,85</pre></div></div></section>
 <div class="wooa-orig-anchor"></div>
   <div class="tips-panel"><h3>💡 Tips</h3><ul>
     <li>Files are merged in the order they were selected</li>
@@ -94,13 +117,7 @@
     <li>Files with different column counts can still be merged</li>
   </ul></div>
 
-  <div style="margin-top:24px;"><h2 style="font-size:1.1rem;font-weight:700;margin-bottom:16px;">FAQ</h2>
-    <div style="display:flex;flex-direction:column;gap:8px;">
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">How many files can I merge?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">As many as your browser's memory allows. We recommend up to 20MB per file for best performance.</p></details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Can I merge files with different column counts?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">Yes. Files with fewer columns will have empty values in the remaining columns.</p></details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Can I change the order of files?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">Files are merged in selection order. To change the order, reselect the files in the desired sequence.</p></details>
-    </div>
-  </div>
+  <div class="faq-section"><h2>FAQ</h2><details><summary>Can I merge files with different column layouts?</summary><p>Yes. Columns are matched by name, and a column present in only some files is filled with blanks for the other rows.</p></details><details><summary>Can I mark which file each row came from?</summary><p>There is an option to add a column with the source filename so you can tell rows apart after merging.</p></details><details><summary>Can merging create duplicate rows?</summary><p>If the same data is in several files, duplicates appear. Follow up with the duplicate-row removal tool.</p></details><details><summary>Are files joined in order?</summary><p>Yes. They are concatenated top to bottom in the order you uploaded them.</p></details><details><summary>How many files can I merge at once?</summary><p>There is no count limit; larger total size just takes longer to process.</p></details><details><summary>Is my file uploaded to a server?</summary><p>No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment.</p></details></div>
 </div>
 <aside class="tool-sidebar"></aside>
 </div>

@@ -244,3 +244,16 @@ select:focus,input:focus{border-color:var(--primary);}
 .related-card:hover{border-color:var(--primary,#0EA5E9);transform:translateY(-2px);}
 .related-icon{font-size:1.4rem;line-height:1;}
 @media(max-width:600px){.related-grid{grid-template-columns:repeat(2,1fr);}}
+
+/* ===== Tool Guide Section (SEO content) ===== */
+.tool-guide{margin:32px 0 8px;}
+.tool-guide h2{font-size:1.05rem;font-weight:700;margin:0 0 12px;color:var(--text,#1A1A2E);padding-bottom:8px;border-bottom:2px solid var(--primary,#0EA5E9);}
+.tool-guide h3{font-size:0.95rem;font-weight:700;margin:22px 0 10px;color:var(--text,#1A1A2E);}
+.tool-guide ol,.tool-guide ul{margin:0;padding-left:1.3rem;display:flex;flex-direction:column;gap:7px;}
+.tool-guide li{font-size:0.9rem;color:#374151;line-height:1.6;}
+.tool-guide p{font-size:0.9rem;color:#374151;line-height:1.7;margin:0 0 10px;}
+.tool-guide .example-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;}
+.tool-guide .example-grid > div{min-width:0;}
+.tool-guide .example-grid h4{font-size:0.82rem;font-weight:700;color:#6B7280;margin:0 0 6px;}
+.tool-guide pre{background:var(--bg2,#F9FAFB);border:1px solid var(--border,#E5E7EB);border-radius:8px;padding:12px;font-size:0.8rem;line-height:1.5;overflow-x:auto;margin:0;color:#374151;white-space:pre;}
+@media(max-width:600px){.tool-guide .example-grid{grid-template-columns:1fr;}}

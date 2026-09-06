@@ -31,6 +31,20 @@
 <link rel="stylesheet" href="../css/style.css">
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CSV Validator","url":"https://wooasheet.wooahouse.com/en/csv-validator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"All","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"What errors does it detect?","acceptedAnswer":{"@type":"Answer","text":"Rows with a different number of columns, completely blank rows, fully duplicate rows, and columns with an empty header name."}},
+    {"@type":"Question","name":"Does it tell me where the errors are?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each finding includes the row number and issue type so you can locate and fix it in the original file."}},
+    {"@type":"Question","name":"Does it correctly handle commas inside quoted fields?","acceptedAnswer":{"@type":"Answer","text":"Yes. Following standard CSV rules, commas and line breaks inside a quoted field are not treated as delimiters."}},
+    {"@type":"Question","name":"Can I export just the rows with errors?","acceptedAnswer":{"@type":"Answer","text":"Review the results, then use the CSV filter or blank-row removal tool to isolate those rows."}},
+    {"@type":"Question","name":"Does it catch encoding problems?","acceptedAnswer":{"@type":"Answer","text":"If Korean text looks garbled it may be an encoding issue. Fix it to UTF-8 with the CSV encoding tool, then re-check."}},
+    {"@type":"Question","name":"Is my file uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment."}}
+  ]
+}
+</script>
 <style>
   .lang-switcher{display:flex;align-items:center;gap:4px;}
   .lang-switcher a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:0.8rem;font-weight:600;padding:3px 8px;border-radius:12px;transition:background 0.15s;}
@@ -92,6 +106,7 @@
     <a href="sort-csv.html" class="related-card"><span class="related-icon">🔀</span><span>Sort CSV</span></a>
   </div>
 </div>
+<section class="tool-guide"><h2>How to use CSV Validator</h2><ol><li>Upload the CSV file to check.</li><li>It automatically checks for mismatched column counts, blank rows, duplicate rows, and empty headers.</li><li>Problem rows are listed with their line number and issue type so you can fix them in the source.</li></ol><h3>When it helps</h3><ul><li>Finding what is wrong when an upload system says "format error"</li><li>Reviewing a hand-edited CSV before distributing or submitting it</li><li>Checking whether externally supplied data has broken rows mixed in</li><li>Pinpointing the row that causes a parser error in your program</li></ul></section>
 <div class="wooa-orig-anchor"></div>
   <div class="tips-panel"><h3>💡 What Gets Checked</h3><ul>
     <li><strong>Blank headers</strong>: Detects empty column names in the header row</li>
@@ -101,13 +116,7 @@
     <li><strong>Empty value summary</strong>: Reports how many empty values exist per column</li>
   </ul></div>
 
-  <div style="margin-top:24px;"><h2 style="font-size:1.1rem;font-weight:700;margin-bottom:16px;">FAQ</h2>
-    <div style="display:flex;flex-direction:column;gap:8px;">
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">How do I fix the errors found?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">Use the <a href="trim-csv.html" style="color:var(--primary)">Trim tool</a> to remove empty rows, and the <a href="deduplicate.html" style="color:var(--primary)">Deduplication tool</a> to remove duplicate rows.</p></details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Can I validate large CSV files?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">Yes. Processing happens in your browser's memory, supporting tens of thousands of rows. Duplicate detection on very large files may take a moment.</p></details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Is my file uploaded to a server?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">No. All validation happens entirely in your browser.</p></details>
-    </div>
-  </div>
+  <div class="faq-section"><h2>FAQ</h2><details><summary>What errors does it detect?</summary><p>Rows with a different number of columns, completely blank rows, fully duplicate rows, and columns with an empty header name.</p></details><details><summary>Does it tell me where the errors are?</summary><p>Yes. Each finding includes the row number and issue type so you can locate and fix it in the original file.</p></details><details><summary>Does it correctly handle commas inside quoted fields?</summary><p>Yes. Following standard CSV rules, commas and line breaks inside a quoted field are not treated as delimiters.</p></details><details><summary>Can I export just the rows with errors?</summary><p>Review the results, then use the CSV filter or blank-row removal tool to isolate those rows.</p></details><details><summary>Does it catch encoding problems?</summary><p>If Korean text looks garbled it may be an encoding issue. Fix it to UTF-8 with the CSV encoding tool, then re-check.</p></details><details><summary>Is my file uploaded to a server?</summary><p>No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment.</p></details></div>
 </div>
 <aside class="tool-sidebar"></aside>
 </div>

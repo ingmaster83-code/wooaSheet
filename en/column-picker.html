@@ -26,6 +26,20 @@
 <link rel="stylesheet" href="../css/style.css">
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CSV Column Picker","url":"https://wooasheet.wooahouse.com/en/column-picker.html","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Can I change the column order?","acceptedAnswer":{"@type":"Answer","text":"Yes. Dragging columns in the list changes the column order in the output file."}},
+    {"@type":"Question","name":"Can I search columns by name?","acceptedAnswer":{"@type":"Answer","text":"When there are many columns, type part of a name to quickly find and select it."}},
+    {"@type":"Question","name":"Are the data values kept as-is?","acceptedAnswer":{"@type":"Answer","text":"Yes. Values in the selected columns are unchanged and row order is preserved."}},
+    {"@type":"Question","name":"Can I also rename columns?","acceptedAnswer":{"@type":"Answer","text":"This tool focuses on selecting and reordering. To rename, edit the header in the spreadsheet editor."}},
+    {"@type":"Question","name":"Can I keep just one column?","acceptedAnswer":{"@type":"Answer","text":"Yes. Select one and you get a single-column CSV."}},
+    {"@type":"Question","name":"Is my file uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment."}}
+  ]
+}
+</script>
 <style>
   .lang-switcher{display:flex;align-items:center;gap:4px;}
   .lang-switcher a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:0.8rem;font-weight:600;padding:3px 8px;border-radius:12px;transition:background 0.15s;}
@@ -85,6 +99,9 @@
     <a href="sort-csv.html" class="related-card"><span class="related-icon">🔀</span><span>Sort CSV</span></a>
   </div>
 </div>
+<section class="tool-guide"><h2>How to use Pick / Reorder CSV Columns</h2><ol><li>Upload a CSV file to see the list of columns.</li><li>Check only the columns to keep and drag them into the order you want.</li><li>Download a CSV with just those columns in that order.</li></ol><h3>When it helps</h3><ul><li>Making a shareable file without sensitive columns (ID numbers, phone)</li><li>Narrowing dozens of columns down to the few needed for analysis or a report</li><li>Reordering columns to match what another system expects</li><li>Dropping unneeded columns to make the file lighter</li></ul><h3>Example</h3><div class="example-grid"><div><h4>Input</h4><pre>id,name,phone,city
+1,Alice,555-1111,NYC</pre></div><div><h4>Output (name, city only)</h4><pre>name,city
+Alice,NYC</pre></div></div></section>
 <div class="wooa-orig-anchor"></div>
   <div class="tips-panel"><h3>💡 Tips</h3><ul>
     <li>Check the columns you want to include, then drag to change their order</li>
@@ -92,13 +109,7 @@
     <li>Column headers are saved in the order you set</li>
   </ul></div>
 
-  <div style="margin-top:24px;"><h2 style="font-size:1.1rem;font-weight:700;margin-bottom:16px;">FAQ</h2>
-    <div style="display:flex;flex-direction:column;gap:8px;">
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Can I rename column headers?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">Renaming is not supported here. Use the Spreadsheet Editor to edit column names directly.</p></details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">What if I select no columns?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">At least one column must be selected to download.</p></details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Is the original file modified?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">No. Your original file is never changed.</p></details>
-    </div>
-  </div>
+  <div class="faq-section"><h2>FAQ</h2><details><summary>Can I change the column order?</summary><p>Yes. Dragging columns in the list changes the column order in the output file.</p></details><details><summary>Can I search columns by name?</summary><p>When there are many columns, type part of a name to quickly find and select it.</p></details><details><summary>Are the data values kept as-is?</summary><p>Yes. Values in the selected columns are unchanged and row order is preserved.</p></details><details><summary>Can I also rename columns?</summary><p>This tool focuses on selecting and reordering. To rename, edit the header in the spreadsheet editor.</p></details><details><summary>Can I keep just one column?</summary><p>Yes. Select one and you get a single-column CSV.</p></details><details><summary>Is my file uploaded to a server?</summary><p>No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment.</p></details></div>
 </div>
 <aside class="tool-sidebar"></aside>
 </div>

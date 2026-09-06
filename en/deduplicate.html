@@ -26,6 +26,20 @@
 <link rel="stylesheet" href="../css/style.css">
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CSV Duplicate Remover","url":"https://wooasheet.wooahouse.com/en/deduplicate.html","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Can I choose the column that defines a duplicate?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can treat rows as duplicates when a specific column (like email or order number) matches, or only when every column is identical."}},
+    {"@type":"Question","name":"Which row is kept?","acceptedAnswer":{"@type":"Answer","text":"The one that appears first in the file; later duplicates are removed."}},
+    {"@type":"Question","name":"Can I see how many rows were removed?","acceptedAnswer":{"@type":"Answer","text":"After processing, the original row count, remaining count, and removed count are shown."}},
+    {"@type":"Question","name":"Are case or whitespace differences treated as duplicates?","acceptedAnswer":{"@type":"Answer","text":"By default values must match exactly. To treat \"Hong\" and \"hong \" as the same, normalize case and whitespace first with the CSV cleanup tool."}},
+    {"@type":"Question","name":"Does it work with Excel files?","acceptedAnswer":{"@type":"Answer","text":"Yes. Upload an .xlsx file and the first sheet is deduplicated; save as CSV or Excel."}},
+    {"@type":"Question","name":"Is my file uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment."}}
+  ]
+}
+</script>
 <style>
   .lang-switcher{display:flex;align-items:center;gap:4px;}
   .lang-switcher a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:0.8rem;font-weight:600;padding:3px 8px;border-radius:12px;transition:background 0.15s;}
@@ -98,6 +112,12 @@
     <a href="column-picker.html" class="related-card"><span class="related-icon">🗂️</span><span>Select & Reorder Columns</span></a>
   </div>
 </div>
+<section class="tool-guide"><h2>How to use Remove Duplicate Rows</h2><ol><li>Upload a CSV or Excel file.</li><li>Choose the duplicate criterion — all columns identical, or a specific column (e.g. email).</li><li>The first of each duplicate is kept and the rest removed; download as CSV or Excel.</li></ol><h3>When it helps</h3><ul><li>Keeping each person once in a contact or member list gathered from several sources</li><li>Cleaning up duplicate survey submissions from the same respondent</li><li>Removing rows with duplicate codes from a product list</li><li>Dropping exact duplicate records from logs or transaction data</li></ul><h3>Example</h3><div class="example-grid"><div><h4>Input</h4><pre>email,name
+a@x.com,Alice
+b@x.com,Bob
+a@x.com,Alice</pre></div><div><h4>Output (by email)</h4><pre>email,name
+a@x.com,Alice
+b@x.com,Bob</pre></div></div></section>
 <div class="wooa-orig-anchor"></div>
   <div class="tips-panel"><h3>💡 Tips</h3><ul>
     <li>The first row is treated as the header</li>
@@ -105,13 +125,7 @@
     <li>"Specific column" mode: rows with the same value in that column are removed (keeps first occurrence)</li>
   </ul></div>
 
-  <div style="margin-top:24px;"><h2 style="font-size:1.1rem;font-weight:700;margin-bottom:16px;">FAQ</h2>
-    <div style="display:flex;flex-direction:column;gap:8px;">
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Which row is kept when duplicates are found?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">The first occurrence of a duplicate row is kept. All subsequent duplicates are removed.</p></details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Is matching case-sensitive?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">Yes, matching is case-sensitive. "Apple" and "apple" are treated as different values.</p></details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Is the original file modified?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">No. The original file is not changed. The result is downloaded as a new file.</p></details>
-    </div>
-  </div>
+  <div class="faq-section"><h2>FAQ</h2><details><summary>Can I choose the column that defines a duplicate?</summary><p>Yes. You can treat rows as duplicates when a specific column (like email or order number) matches, or only when every column is identical.</p></details><details><summary>Which row is kept?</summary><p>The one that appears first in the file; later duplicates are removed.</p></details><details><summary>Can I see how many rows were removed?</summary><p>After processing, the original row count, remaining count, and removed count are shown.</p></details><details><summary>Are case or whitespace differences treated as duplicates?</summary><p>By default values must match exactly. To treat "Hong" and "hong " as the same, normalize case and whitespace first with the CSV cleanup tool.</p></details><details><summary>Does it work with Excel files?</summary><p>Yes. Upload an .xlsx file and the first sheet is deduplicated; save as CSV or Excel.</p></details><details><summary>Is my file uploaded to a server?</summary><p>No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment.</p></details></div>
 </div>
 <aside class="tool-sidebar"></aside>
 </div>

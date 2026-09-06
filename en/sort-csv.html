@@ -26,6 +26,20 @@
 <link rel="stylesheet" href="../css/style.css">
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sort CSV","url":"https://wooasheet.wooahouse.com/en/sort-csv.html","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Can I sort by multiple columns?","acceptedAnswer":{"@type":"Answer","text":"Yes. Multi-level sorting re-sorts by a secondary and tertiary column when the primary values tie — e.g. department ascending, then salary descending."}},
+    {"@type":"Question","name":"Does it sort numbers and text differently?","acceptedAnswer":{"@type":"Answer","text":"If a column looks entirely numeric it sorts by numeric value; otherwise it sorts lexically, avoiding the problem where \"2\" comes after \"10\"."}},
+    {"@type":"Question","name":"Are dates sorted correctly?","acceptedAnswer":{"@type":"Answer","text":"Standard formats like YYYY-MM-DD sort chronologically. Clean up inconsistent formats first."}},
+    {"@type":"Question","name":"Does the header row stay on top?","acceptedAnswer":{"@type":"Answer","text":"Yes. The first row is fixed as the header and excluded from sorting."}},
+    {"@type":"Question","name":"Where do empty values go?","acceptedAnswer":{"@type":"Answer","text":"Empty values are grouped at the end."}},
+    {"@type":"Question","name":"Is my file uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment."}}
+  ]
+}
+</script>
 <style>
   .lang-switcher{display:flex;align-items:center;gap:4px;}
   .lang-switcher a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:0.8rem;font-weight:600;padding:3px 8px;border-radius:12px;transition:background 0.15s;}
@@ -95,6 +109,13 @@
     <a href="column-picker.html" class="related-card"><span class="related-icon">🗂️</span><span>Select & Reorder Columns</span></a>
   </div>
 </div>
+<section class="tool-guide"><h2>How to use Sort CSV</h2><ol><li>Upload a CSV file.</li><li>Choose the sort column and direction (ascending/descending). You can add secondary and tertiary sort columns.</li><li>Download the sorted result as CSV.</li></ol><h3>When it helps</h3><ul><li>Ordering a roster alphabetically, by date, or by amount</li><li>Viewing sales data largest-first to see the top entries</li><li>Grouping by department, then sorting by employee ID within each group</li><li>Just sorting quickly without opening Excel</li></ul><h3>Example</h3><div class="example-grid"><div><h4>Input</h4><pre>name,score
+Bob,85
+Alice,92
+Cara,78</pre></div><div><h4>Output (score desc)</h4><pre>name,score
+Alice,92
+Bob,85
+Cara,78</pre></div></div></section>
 <div class="wooa-orig-anchor"></div>
   <div class="tips-panel"><h3>💡 Tips</h3><ul>
     <li>Dates in YYYY-MM-DD format sort correctly using Text sort</li>
@@ -102,13 +123,7 @@
     <li>Empty cells are always placed at the end after sorting</li>
   </ul></div>
 
-  <div style="margin-top:24px;"><h2 style="font-size:1.1rem;font-weight:700;margin-bottom:16px;">FAQ</h2>
-    <div style="display:flex;flex-direction:column;gap:8px;">
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Can I sort by multiple columns?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">Currently only single-column sorting is supported. Use the Spreadsheet Editor for multi-column sort.</p></details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Is the header row sorted too?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">No. The first row is treated as a header and always stays at the top.</p></details>
-      <details style="border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:var(--bg2);"><summary style="cursor:pointer;font-weight:600;">Is my file uploaded to a server?</summary><p style="margin:8px 0 0;color:var(--text-light);font-size:0.88rem;">No. All processing happens locally in your browser. Your data never leaves your device.</p></details>
-    </div>
-  </div>
+  <div class="faq-section"><h2>FAQ</h2><details><summary>Can I sort by multiple columns?</summary><p>Yes. Multi-level sorting re-sorts by a secondary and tertiary column when the primary values tie — e.g. department ascending, then salary descending.</p></details><details><summary>Does it sort numbers and text differently?</summary><p>If a column looks entirely numeric it sorts by numeric value; otherwise it sorts lexically, avoiding the problem where "2" comes after "10".</p></details><details><summary>Are dates sorted correctly?</summary><p>Standard formats like YYYY-MM-DD sort chronologically. Clean up inconsistent formats first.</p></details><details><summary>Does the header row stay on top?</summary><p>Yes. The first row is fixed as the header and excluded from sorting.</p></details><details><summary>Where do empty values go?</summary><p>Empty values are grouped at the end.</p></details><details><summary>Is my file uploaded to a server?</summary><p>No. Everything runs entirely in your browser and your file is never sent to a server. There is no risk of personal or sensitive data leaving your device, so it is safe to use even in a corporate environment.</p></details></div>
 </div>
 <aside class="tool-sidebar"></aside>
 </div>
