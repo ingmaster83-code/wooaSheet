@@ -1,0 +1,103 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9ZGENFSXWC"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9ZGENFSXWC');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6464921081676309" crossorigin="anonymous"></script>
+<script src="js/ad-dev-placeholder.js"></script>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<meta name="naver-site-verification" content="0f10684c15b4af3e36aa66c4fab0c0c24e80f03f">
+<meta name="google-site-verification" content="tNM8tmr_6DFold03YSScWz4KEtu5Zo0Fsqc03u5Afms">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <meta property="og:site_name" content="WooaSheet">
+  <title>CSV 행열 바꾸기 — 전치·90도 회전·뒤집기 (CSV 변환) | WooaSheet</title>
+  <meta name="description" content="CSV·TSV 의 행과 열을 바꾸고(전치) 90도 회전·뒤집기를 합니다. 구분자 자동 감지, 따옴표·줄바꿈 처리, CSV·TSV·마크다운·JSON 출력을 지원하며 서버로 전송되지 않습니다.">
+  <meta name="keywords" content="CSV 행열 바꾸기, CSV 전치, CSV transpose, 행 열 교환, 엑셀 행열 전환, CSV 회전, CSV 뒤집기, TSV 변환">
+  <link rel="canonical" href="https://wooasheet.wooahouse.com/csv-transpose.html">
+  <link rel="alternate" hreflang="ko" href="https://wooasheet.wooahouse.com/csv-transpose.html">
+  <link rel="alternate" hreflang="en" href="https://wooasheet.wooahouse.com/en/csv-transpose.html">
+  <link rel="alternate" hreflang="x-default" href="https://wooasheet.wooahouse.com/en/csv-transpose.html">
+  <meta property="og:title" content="CSV 행열 바꾸기 — 전치·90도 회전·뒤집기 (CSV 변환) | WooaSheet">
+  <meta property="og:description" content="CSV·TSV 의 행과 열을 바꾸고(전치) 90도 회전·뒤집기를 합니다. 구분자 자동 감지, 따옴표·줄바꿈 처리, CSV·TSV·마크다운·JSON 출력을 지원하며 서버로 전송되지 않습니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wooasheet.wooahouse.com/csv-transpose.html">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://wooasheet.wooahouse.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CSV 행열 바꾸기 — 전치·90도 회전·뒤집기 (CSV 변환) | WooaSheet">
+  <meta name="twitter:description" content="CSV·TSV 의 행과 열을 바꾸고(전치) 90도 회전·뒤집기를 합니다. 구분자 자동 감지, 따옴표·줄바꿈 처리, CSV·TSV·마크다운·JSON 출력을 지원하며 서버로 전송되지 않습니다.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CSV 행·열 바꾸기","url":"https://wooasheet.wooahouse.com/csv-transpose.html","description":"CSV·TSV 의 행과 열을 바꾸고(전치) 90도 회전·뒤집기를 합니다. 구분자 자동 감지, 따옴표·줄바꿈 처리, CSV·TSV·마크다운·JSON 출력을 지원하며 서버로 전송되지 않습니다.","applicationCategory":"UtilityApplication","operatingSystem":"Any","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["변환: 행·열 전치, 시계 90° / 반시계 90° 회전, 위아래 뒤집기, 좌우 뒤집기","구분자: 쉼표·탭·세미콜론·파이프 자동 감지 또는 직접 선택, BOM 제거","정확한 CSV 해석: 따옴표로 감싼 쉼표·큰따옴표(\"\")·줄바꿈을 보존하고 결과에서도 다시 따옴표 처리","정리: 셀 공백 제거, 빈 줄 건너뛰기, 열 개수가 다른 행은 빈 셀로 채움","출력: 입력과 같은 구분자 CSV, CSV, TSV, 마크다운 표, JSON(첫 줄을 키로), 미리보기 표"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Excel(.xlsx) 파일도 되나요?","acceptedAnswer":{"@type":"Answer","text":"이 도구는 CSV·TSV 같은 텍스트 데이터용입니다. Excel 파일은 'CSV↔Excel 변환'으로 CSV 로 바꾼 뒤 사용하세요."}},{"@type":"Question","name":"전치와 회전은 무엇이 다른가요?","acceptedAnswer":{"@type":"Answer","text":"전치는 행과 열을 맞바꿔 대각선 기준으로 뒤집은 것이고, 회전은 표를 90° 돌린 것입니다. 시계 방향 회전은 전치 후 좌우 뒤집기와 같습니다."}},{"@type":"Question","name":"입력한 데이터가 서버로 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 모든 처리는 브라우저 안에서만 이루어지며 입력한 내용은 서버로 전송되거나 저장되지 않습니다. 개인정보나 사내 설정값, API 키가 들어 있는 데이터도 안심하고 붙여 넣을 수 있습니다."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WooaSheet","item":"https://wooasheet.wooahouse.com/"},{"@type":"ListItem","position":2,"name":"CSV 행·열 바꾸기","item":"https://wooasheet.wooahouse.com/csv-transpose.html"}]}</script>
+  <link rel="stylesheet" href="css/tk.css">
+</head>
+<body>
+<header class="header"><div class="header-inner"><a href="index.html" class="logo">📊 WooaSheet</a><nav class="nav"><a href="editor.html">📊 편집기</a><a href="csv-excel.html">🔄 변환</a><a href="chart.html">📈 차트</a><a href="deduplicate.html">🧹 정리</a></nav><div class="header-right"><div class="lang-switcher">
+        <a href="csv-transpose.html" class="active">KO</a>
+        <span>|</span>
+        <a href="en/csv-transpose.html">EN</a>
+      </div><a href="about.html" style="color:rgba(255,255,255,0.85); font-size:0.85rem; text-decoration:none; margin-left:8px;">소개</a></div></div></header>
+<script src="js/wooa-sites-bar.js"></script>
+<div class="mobile-top-ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6464921081676309" data-ad-slot="7080296704" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<div class="page-with-sidebar">
+<div class="tool-page">
+  <div class="breadcrumb"><a href="index.html">홈</a><span>›</span>CSV 행·열 바꾸기</div>
+  <div class="tool-header"><div class="tool-icon-lg">🔄</div><div><h1>CSV 행·열 바꾸기 (전치 · 회전)</h1><p>CSV·TSV 데이터를 붙여 넣거나 파일을 선택하면 행과 열을 바꿔(전치) 보여 줍니다. 시계·반시계 90° 회전, 위아래·좌우 뒤집기도 지원하고 구분자를 자동 감지하며 따옴표 안의 쉼표와 줄바꿈을 올바르게 처리합니다. 결과는 CSV, TSV, 마크다운 표, JSON 으로 복사·다운로드할 수 있습니다.</p></div></div>
+
+  <div class="tk" id="tk-root"><noscript><div class="alert alert-info">이 도구는 JavaScript가 필요합니다. 브라우저에서 JavaScript를 켜 주세요.</div></noscript></div>
+
+  <section class="tk-example">
+<h2>사용 예시</h2>
+<p>✅ 5행 × 4열 → 4행 × 5열</p>
+<h3>입력 — CSV · TSV 텍스트</h3><pre>월,서울,부산,대구
+1월,120,80,45
+2월,135,92,50
+3월,150,110,61
+"4월 (예상, 잠정)",160,118,"72"</pre>
+<h3>결과 — 요약</h3><pre>입력: 5 × 4 (행 × 열)
+출력: 4 × 5
+감지한 구분자: 쉼표
+셀 수: 20</pre>
+<h3>결과 — 미리보기 (처음 100행)</h3><pre>열 1 | 열 2 | 열 3 | 열 4 | 열 5
+월 | 1월 | 2월 | 3월 | 4월 (예상, 잠정)
+서울 | 120 | 135 | 150 | 160
+부산 | 80 | 92 | 110 | 118
+대구 | 45 | 50 | 61 | 72</pre>
+</section>
+  <section class="tk-about">
+<h2>이 도구로 할 수 있는 일</h2>
+<p>가로로 긴 표를 세로로, 세로로 긴 표를 가로로 바꿉니다. 데이터는 서버로 전송되지 않습니다.</p>
+<ul><li>변환: 행·열 전치, 시계 90° / 반시계 90° 회전, 위아래 뒤집기, 좌우 뒤집기</li><li>구분자: 쉼표·탭·세미콜론·파이프 자동 감지 또는 직접 선택, BOM 제거</li><li>정확한 CSV 해석: 따옴표로 감싼 쉼표·큰따옴표("")·줄바꿈을 보존하고 결과에서도 다시 따옴표 처리</li><li>정리: 셀 공백 제거, 빈 줄 건너뛰기, 열 개수가 다른 행은 빈 셀로 채움</li><li>출력: 입력과 같은 구분자 CSV, CSV, TSV, 마크다운 표, JSON(첫 줄을 키로), 미리보기 표</li></ul>
+</section>
+  <div class="related-tools">
+  <h2>함께 쓰면 좋은 도구</h2>
+  <div class="related-grid">
+    <a href="column-picker.html" class="related-card"><span class="related-icon">🗂️</span><span>열 선택·재정렬</span></a>
+    <a href="csv-markdown.html" class="related-card"><span class="related-icon">📝</span><span>CSV → 마크다운 테이블</span></a>
+    <a href="csv-json.html" class="related-card"><span class="related-icon">📋</span><span>CSV ↔ JSON 변환</span></a>
+    <a href="sort-csv.html" class="related-card"><span class="related-icon">🔀</span><span>CSV 정렬</span></a>
+  </div>
+</div>
+<div class="wooa-orig-anchor"></div>
+<div class="tips-panel"><h3>💡 Tips</h3><ul><li>월별 데이터를 가로(열=월)에서 세로(행=월)로 바꾸면 차트 도구에 넣기 쉬워집니다.</li><li>Excel 에서 복사한 셀은 탭으로 구분됩니다. 그대로 붙여 넣어도 자동으로 감지합니다.</li><li>한글이 깨져 보이는 파일은 EUC-KR 일 수 있으니 인코딩 변환 도구로 UTF-8 로 바꾼 뒤 사용하세요.</li></ul></div>
+<div class="faq-section"><h2>자주 묻는 질문</h2><details><summary>Excel(.xlsx) 파일도 되나요?</summary><p>이 도구는 CSV·TSV 같은 텍스트 데이터용입니다. Excel 파일은 'CSV↔Excel 변환'으로 CSV 로 바꾼 뒤 사용하세요.</p></details><details><summary>전치와 회전은 무엇이 다른가요?</summary><p>전치는 행과 열을 맞바꿔 대각선 기준으로 뒤집은 것이고, 회전은 표를 90° 돌린 것입니다. 시계 방향 회전은 전치 후 좌우 뒤집기와 같습니다.</p></details><details><summary>입력한 데이터가 서버로 전송되나요?</summary><p>아니요. 모든 처리는 브라우저 안에서만 이루어지며 입력한 내용은 서버로 전송되거나 저장되지 않습니다. 개인정보나 사내 설정값, API 키가 들어 있는 데이터도 안심하고 붙여 넣을 수 있습니다.</p></details></div>
+
+</div>
+<aside class="tool-sidebar"></aside>
+</div>
+<footer class="footer"></footer>
+<script src="js/tk.js"></script>
+<script src="js/tools/csv-transpose.js"></script>
+<script src="js/wooahouse-originals-tool.js"></script>
+<script src="js/pwa-install.js"></script>
+<script src="js/wooa-sidebar.js"></script>
+<script src="js/wooa-footer.js"></script>
+</body>
+</html>

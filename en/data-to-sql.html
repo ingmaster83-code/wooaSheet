@@ -1,0 +1,137 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9ZGENFSXWC"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9ZGENFSXWC');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6464921081676309" crossorigin="anonymous"></script>
+<script src="../js/ad-dev-placeholder.js"></script>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<meta name="naver-site-verification" content="0f10684c15b4af3e36aa66c4fab0c0c24e80f03f">
+<meta name="google-site-verification" content="tNM8tmr_6DFold03YSScWz4KEtu5Zo0Fsqc03u5Afms">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <meta property="og:site_name" content="WooaSheet">
+  <title>Data to SQL Converter – CSV and JSON to CREATE TABLE and INSERT | WooaSheet</title>
+  <meta name="description" content="Convert CSV, TSV and JSON into CREATE TABLE (inferred types) and INSERT. Supports MySQL, PostgreSQL, SQLite, SQL Server and Oracle dialects, batch size, NULL handling and snake_case column names.">
+  <meta name="keywords" content="CSV to SQL, JSON to SQL INSERT, generate CREATE TABLE, excel to SQL, data to sql converter, import CSV into MySQL PostgreSQL">
+  <link rel="canonical" href="https://wooasheet.wooahouse.com/en/data-to-sql.html">
+  <link rel="alternate" hreflang="ko" href="https://wooasheet.wooahouse.com/data-to-sql.html">
+  <link rel="alternate" hreflang="en" href="https://wooasheet.wooahouse.com/en/data-to-sql.html">
+  <link rel="alternate" hreflang="x-default" href="https://wooasheet.wooahouse.com/en/data-to-sql.html">
+  <meta property="og:title" content="Data to SQL Converter – CSV and JSON to CREATE TABLE and INSERT | WooaSheet">
+  <meta property="og:description" content="Convert CSV, TSV and JSON into CREATE TABLE (inferred types) and INSERT. Supports MySQL, PostgreSQL, SQLite, SQL Server and Oracle dialects, batch size, NULL handling and snake_case column names.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wooasheet.wooahouse.com/en/data-to-sql.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://wooasheet.wooahouse.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Data to SQL Converter – CSV and JSON to CREATE TABLE and INSERT | WooaSheet">
+  <meta name="twitter:description" content="Convert CSV, TSV and JSON into CREATE TABLE (inferred types) and INSERT. Supports MySQL, PostgreSQL, SQLite, SQL Server and Oracle dialects, batch size, NULL handling and snake_case column names.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Data to SQL Converter","url":"https://wooasheet.wooahouse.com/en/data-to-sql.html","description":"Convert CSV, TSV and JSON into CREATE TABLE (inferred types) and INSERT. Supports MySQL, PostgreSQL, SQLite, SQL Server and Oracle dialects, batch size, NULL handling and snake_case column names.","applicationCategory":"UtilityApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Input: CSV / TSV (auto-detected delimiter, quotes and line breaks), JSON array of objects, NDJSON; choose a file if you prefer","Type inference: INT / BIGINT, DECIMAL (precision and scale), boolean, DATE, timestamp, VARCHAR(length) / TEXT, JSON for nested values, and nullability","Dialects: identifier quoting (` / \" / [ ]), boolean notation, date literals, Oracle INSERT ALL, SQL Server N'...', MySQL backslash escaping","Options: include CREATE TABLE, ignore duplicates (INSERT IGNORE / ON CONFLICT DO NOTHING / OR IGNORE), batch size, empty cells as NULL, snake_case column names","Safety: single-quote escaping, leading-zero preservation and a PRIMARY KEY suggestion when 'id' is unique integers"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is it different from the CSV → SQL tool?","acceptedAnswer":{"@type":"Answer","text":"This one accepts JSON / NDJSON, creates the table with inferred types, supports five dialects and ignore-duplicate syntax. For plain INSERTs the CSV → SQL tool is simpler."}},{"@type":"Question","name":"Is it safe against SQL injection?","acceptedAnswer":{"@type":"Answer","text":"Values are escaped as string literals, but review untrusted data before running it, or use parameter binding in your application."}},{"@type":"Question","name":"Is my data uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything is processed inside your browser; what you enter is never sent to or stored on a server, so you can safely paste data containing personal information, internal settings or API keys."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WooaSheet","item":"https://wooasheet.wooahouse.com/en/index.html"},{"@type":"ListItem","position":2,"name":"Data to SQL Converter","item":"https://wooasheet.wooahouse.com/en/data-to-sql.html"}]}</script>
+  <link rel="stylesheet" href="../css/tk.css">
+</head>
+<body>
+<header class="header"><div class="header-inner"><a href="../index.html" class="logo">📊 WooaSheet</a><nav class="nav"><a href="../editor.html">📊 Editor</a><a href="../csv-excel.html">🔄 Convert</a><a href="../chart.html">📈 Chart</a><a href="../deduplicate.html">🧹 Clean</a></nav><div class="header-right"><div class="lang-switcher">
+        <a href="../data-to-sql.html">KO</a>
+        <span>|</span>
+        <a href="data-to-sql.html" class="active">EN</a>
+      </div>
+      <a href="about.html" style="color:rgba(255,255,255,0.85); font-size:0.85rem; text-decoration:none; margin-left:8px;">About</a></div></div></header>
+<script src="../js/wooa-sites-bar.js"></script>
+<div class="mobile-top-ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6464921081676309" data-ad-slot="7080296704" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<div class="page-with-sidebar">
+<div class="tool-page">
+  <div class="breadcrumb"><a href="index.html">Home</a><span>›</span>Data to SQL Converter</div>
+  <div class="tool-header"><div class="tool-icon-lg">🗄️</div><div><h1>Data to SQL Converter (CREATE TABLE + INSERT)</h1><p>Paste CSV, TSV, a JSON array or NDJSON and get a CREATE TABLE with inferred column types (integer, decimal, boolean, date, timestamp, string, JSON) plus INSERT statements. Identifier quoting, booleans, multi-row inserts and ignore-duplicate syntax follow the MySQL, PostgreSQL, SQLite, SQL Server or Oracle dialect, and values with leading zeros such as postal codes stay text.</p></div></div>
+
+  <div class="tk" id="tk-root"><noscript><div class="alert alert-info">This tool needs JavaScript. Please enable it in your browser.</div></noscript></div>
+
+  <section class="tk-example">
+<h2>Example</h2>
+<p>✅ 3 rows · 7 columns → MySQL, 1 INSERT statement(s)</p>
+<h3>Input — CSV / TSV / JSON array / NDJSON</h3><pre>id,name,email,joined,score,active,zip
+1,Kim Minsu,minsu@example.com,2026-01-05,87.5,true,04524
+2,"O'Neil, Ann",ann@example.com,2026-02-11 09:30:00,92,false,10001
+3,박지연,,2026-03-20,,true,06236</pre>
+<h3>Result — SQL</h3><pre>CREATE TABLE `users` (
+  `id` INT NOT NULL PRIMARY KEY,
+  `name` VARCHAR(50) NOT NULL,
+  `email` VARCHAR(50),
+  `joined` DATETIME NOT NULL,
+  `score` DECIMAL(10,1),
+  `active` TINYINT(1) NOT NULL,
+  `zip` VARCHAR(50) NOT NULL
+);
+
+INSERT INTO `users` (`id`, `name`, `email`, `joined`, `score`, `active`, `zip`)
+VALUES
+  (1, 'Kim Minsu', 'minsu@example.com', '2026-01-05', 87.5, 1, '04524'),
+  (2, 'O''Neil, Ann', 'ann@example.com', '2026-02-11 09:30:00', 92, 0, '10001'),
+  (3, '박지연', NULL, '2026-03-20', NULL, 1, '06236');</pre>
+<h3>Result — Inferred columns</h3><pre>Column | Type | Nullable | Nulls | Max length | Sample
+id | INT | NO | 0 | 1 | 1
+name | VARCHAR(50) | NO | 0 | 11 | Kim Minsu
+email | VARCHAR(50) | YES | 1 | 17 | minsu@example.com
+joined | DATETIME | NO | 0 | 19 | 2026-01-05
+score | DECIMAL(10,1) | YES | 1 | 4 | 87.5
+active | TINYINT(1) | NO | 0 | 5 | true
+zip | VARCHAR(50) | NO | 0 | 5 | 04524</pre>
+</section>
+  <section class="tk-about">
+<h2>What this tool does</h2>
+<p>Turn spreadsheets or API responses into SQL you can load into a database. Your data is not uploaded.</p>
+<ul><li>Input: CSV / TSV (auto-detected delimiter, quotes and line breaks), JSON array of objects, NDJSON; choose a file if you prefer</li><li>Type inference: INT / BIGINT, DECIMAL (precision and scale), boolean, DATE, timestamp, VARCHAR(length) / TEXT, JSON for nested values, and nullability</li><li>Dialects: identifier quoting (` / " / [ ]), boolean notation, date literals, Oracle INSERT ALL, SQL Server N'...', MySQL backslash escaping</li><li>Options: include CREATE TABLE, ignore duplicates (INSERT IGNORE / ON CONFLICT DO NOTHING / OR IGNORE), batch size, empty cells as NULL, snake_case column names</li><li>Safety: single-quote escaping, leading-zero preservation and a PRIMARY KEY suggestion when 'id' is unique integers</li></ul>
+</section>
+  <div class="related-tools">
+  <h2>Related Tools</h2>
+  <div class="related-grid">
+    <a href="csv-sql.html" class="related-card"><span class="related-icon">🗄️</div>
+          <div class="tool-info">
+            <div class="tool-name">CSV → SQL</div>
+            <div class="tool-desc">Convert CSV to INSERT SQL statements. Choose table name, batch size, and NULL handling</div>
+          </div>
+          <span class="free-badge">FREE</span><span>CSV → SQL</span></a>
+    <a href="csv-json.html" class="related-card"><span class="related-icon">📋</div>
+          <div class="tool-info">
+            <div class="tool-name">CSV ↔ JSON</div>
+            <div class="tool-desc">Convert CSV to JSON or JSON to CSV instantly — developer essential</div>
+          </div>
+          <span class="free-badge">FREE</span><span>CSV ↔ JSON</span></a>
+    <a href="csv-validator.html" class="related-card"><span class="related-icon">✅</div>
+          <div class="tool-info">
+            <div class="tool-name">CSV Validator</div>
+            <div class="tool-desc">Detect blank headers, column mismatches, empty rows, duplicates, and missing values</div>
+          </div>
+          <span class="free-badge">FREE</span><span>CSV Validator</span></a>
+    <a href="csv-stats.html" class="related-card"><span class="related-icon">📉</div>
+          <div class="tool-info">
+            <div class="tool-name">CSV Statistics</div>
+            <div class="tool-desc">Auto-analyze sum, average, min, max, and unique values per column</div>
+          </div>
+          <span class="free-badge">FREE</span><span>CSV Statistics</span></a>
+  </div>
+</div>
+<div class="wooa-orig-anchor"></div>
+<div class="tips-panel"><h3>💡 Tips</h3><ul><li>Turn on snake_case cleanup so headers with spaces or capitals become easy SQL names.</li><li>For many rows use a batch size of 50-500; SQL Server allows at most 1,000 rows per statement.</li><li>Generated types and the primary key are a starting point; review lengths, indexes and constraints before using them on a production database.</li></ul></div>
+<div class="faq-section"><h2>Frequently Asked Questions</h2><details><summary>How is it different from the CSV → SQL tool?</summary><p>This one accepts JSON / NDJSON, creates the table with inferred types, supports five dialects and ignore-duplicate syntax. For plain INSERTs the CSV → SQL tool is simpler.</p></details><details><summary>Is it safe against SQL injection?</summary><p>Values are escaped as string literals, but review untrusted data before running it, or use parameter binding in your application.</p></details><details><summary>Is my data uploaded to a server?</summary><p>No. Everything is processed inside your browser; what you enter is never sent to or stored on a server, so you can safely paste data containing personal information, internal settings or API keys.</p></details></div>
+
+</div>
+<aside class="tool-sidebar"></aside>
+</div>
+<footer class="footer"></footer>
+<script src="../js/tk.js"></script>
+<script src="../js/tools/data-to-sql.js"></script>
+<script src="../js/wooahouse-originals-tool-en.js"></script>
+<script src="../js/pwa-install.js"></script>
+<script src="../js/wooa-sidebar-en.js"></script>
+<script src="../js/wooa-footer-en.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9ZGENFSXWC"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9ZGENFSXWC');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6464921081676309" crossorigin="anonymous"></script>
+<script src="js/ad-dev-placeholder.js"></script>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<meta name="naver-site-verification" content="0f10684c15b4af3e36aa66c4fab0c0c24e80f03f">
+<meta name="google-site-verification" content="tNM8tmr_6DFold03YSScWz4KEtu5Zo0Fsqc03u5Afms">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <meta property="og:site_name" content="WooaSheet">
+  <title>데이터 → SQL 변환기 — CSV·JSON 을 CREATE TABLE·INSERT 로 | WooaSheet</title>
+  <meta name="description" content="CSV·TSV·JSON 을 CREATE TABLE(타입 자동 추정)과 INSERT 로 변환합니다. MySQL·PostgreSQL·SQLite·SQL Server·Oracle 방언, 배치 크기, NULL 처리, snake_case 열 이름을 지원합니다.">
+  <meta name="keywords" content="CSV SQL 변환, JSON SQL INSERT 변환, CREATE TABLE 자동 생성, 엑셀 SQL 변환, csv to sql, json to sql, 데이터 SQL 변환기">
+  <link rel="canonical" href="https://wooasheet.wooahouse.com/data-to-sql.html">
+  <link rel="alternate" hreflang="ko" href="https://wooasheet.wooahouse.com/data-to-sql.html">
+  <link rel="alternate" hreflang="en" href="https://wooasheet.wooahouse.com/en/data-to-sql.html">
+  <link rel="alternate" hreflang="x-default" href="https://wooasheet.wooahouse.com/en/data-to-sql.html">
+  <meta property="og:title" content="데이터 → SQL 변환기 — CSV·JSON 을 CREATE TABLE·INSERT 로 | WooaSheet">
+  <meta property="og:description" content="CSV·TSV·JSON 을 CREATE TABLE(타입 자동 추정)과 INSERT 로 변환합니다. MySQL·PostgreSQL·SQLite·SQL Server·Oracle 방언, 배치 크기, NULL 처리, snake_case 열 이름을 지원합니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wooasheet.wooahouse.com/data-to-sql.html">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://wooasheet.wooahouse.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="데이터 → SQL 변환기 — CSV·JSON 을 CREATE TABLE·INSERT 로 | WooaSheet">
+  <meta name="twitter:description" content="CSV·TSV·JSON 을 CREATE TABLE(타입 자동 추정)과 INSERT 로 변환합니다. MySQL·PostgreSQL·SQLite·SQL Server·Oracle 방언, 배치 크기, NULL 처리, snake_case 열 이름을 지원합니다.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"데이터 → SQL 변환기","url":"https://wooasheet.wooahouse.com/data-to-sql.html","description":"CSV·TSV·JSON 을 CREATE TABLE(타입 자동 추정)과 INSERT 로 변환합니다. MySQL·PostgreSQL·SQLite·SQL Server·Oracle 방언, 배치 크기, NULL 처리, snake_case 열 이름을 지원합니다.","applicationCategory":"UtilityApplication","operatingSystem":"Any","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["입력: CSV·TSV(구분자 자동 감지, 따옴표·줄바꿈 처리), JSON 객체 배열, NDJSON — 파일 선택도 가능","타입 추정: INT/BIGINT, DECIMAL(정밀도·소수 자릿수), 불리언, DATE, 시각, VARCHAR(길이)/TEXT, JSON(중첩 값), NULL 허용 여부","방언: 식별자 인용(`` ` `` / \" / [ ]), 불리언 표기, 날짜 리터럴, Oracle INSERT ALL, SQL Server N'…', MySQL 역슬래시 이스케이프","옵션: CREATE TABLE 포함, 중복 무시(INSERT IGNORE / ON CONFLICT DO NOTHING / OR IGNORE), 배치 크기, 빈 칸 NULL, 열 이름 snake_case","안전: 작은따옴표 이스케이프, 앞자리 0 보존, 'id' 가 고유한 정수면 PRIMARY KEY 제안"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"csv-sql(CSV → SQL) 도구와 무엇이 다른가요?","acceptedAnswer":{"@type":"Answer","text":"이 도구는 JSON·NDJSON 입력, CREATE TABLE 과 타입 추정, 다섯 가지 DB 방언, 중복 무시 구문을 지원합니다. 단순 INSERT 만 필요하면 CSV → SQL 이 더 간단합니다."}},{"@type":"Question","name":"SQL 인젝션은 안전한가요?","acceptedAnswer":{"@type":"Answer","text":"값은 문자열 리터럴로 이스케이프하지만 신뢰할 수 없는 데이터를 실행하기 전에는 내용을 검토하거나 애플리케이션에서 파라미터 바인딩을 사용하세요."}},{"@type":"Question","name":"입력한 데이터가 서버로 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 모든 처리는 브라우저 안에서만 이루어지며 입력한 내용은 서버로 전송되거나 저장되지 않습니다. 개인정보나 사내 설정값, API 키가 들어 있는 데이터도 안심하고 붙여 넣을 수 있습니다."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WooaSheet","item":"https://wooasheet.wooahouse.com/"},{"@type":"ListItem","position":2,"name":"데이터 → SQL 변환기","item":"https://wooasheet.wooahouse.com/data-to-sql.html"}]}</script>
+  <link rel="stylesheet" href="css/tk.css">
+</head>
+<body>
+<header class="header"><div class="header-inner"><a href="index.html" class="logo">📊 WooaSheet</a><nav class="nav"><a href="editor.html">📊 편집기</a><a href="csv-excel.html">🔄 변환</a><a href="chart.html">📈 차트</a><a href="deduplicate.html">🧹 정리</a></nav><div class="header-right"><div class="lang-switcher">
+        <a href="data-to-sql.html" class="active">KO</a>
+        <span>|</span>
+        <a href="en/data-to-sql.html">EN</a>
+      </div><a href="about.html" style="color:rgba(255,255,255,0.85); font-size:0.85rem; text-decoration:none; margin-left:8px;">소개</a></div></div></header>
+<script src="js/wooa-sites-bar.js"></script>
+<div class="mobile-top-ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6464921081676309" data-ad-slot="7080296704" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<div class="page-with-sidebar">
+<div class="tool-page">
+  <div class="breadcrumb"><a href="index.html">홈</a><span>›</span>데이터 → SQL 변환기</div>
+  <div class="tool-header"><div class="tool-icon-lg">🗄️</div><div><h1>데이터 → SQL 변환기 (CREATE TABLE + INSERT)</h1><p>CSV, TSV, JSON 배열, NDJSON 을 붙여 넣으면 열 타입(정수·소수·불리언·날짜·시각·문자열·JSON)을 추정해 CREATE TABLE 과 INSERT 문을 만듭니다. MySQL, PostgreSQL, SQLite, SQL Server, Oracle 방언에 맞춰 식별자 인용, 불리언, 다중 행 삽입, 중복 무시 구문을 조정하고 우편번호처럼 앞자리가 0 인 값은 문자열로 지킵니다.</p></div></div>
+
+  <div class="tk" id="tk-root"><noscript><div class="alert alert-info">이 도구는 JavaScript가 필요합니다. 브라우저에서 JavaScript를 켜 주세요.</div></noscript></div>
+
+  <section class="tk-example">
+<h2>사용 예시</h2>
+<p>✅ 3행 · 7열 → MySQL 1개 INSERT</p>
+<h3>입력 — CSV · TSV · JSON 배열 · NDJSON</h3><pre>id,name,email,joined,score,active,zip
+1,Kim Minsu,minsu@example.com,2026-01-05,87.5,true,04524
+2,"O'Neil, Ann",ann@example.com,2026-02-11 09:30:00,92,false,10001
+3,박지연,,2026-03-20,,true,06236</pre>
+<h3>결과 — SQL</h3><pre>CREATE TABLE `users` (
+  `id` INT NOT NULL PRIMARY KEY,
+  `name` VARCHAR(50) NOT NULL,
+  `email` VARCHAR(50),
+  `joined` DATETIME NOT NULL,
+  `score` DECIMAL(10,1),
+  `active` TINYINT(1) NOT NULL,
+  `zip` VARCHAR(50) NOT NULL
+);
+
+INSERT INTO `users` (`id`, `name`, `email`, `joined`, `score`, `active`, `zip`)
+VALUES
+  (1, 'Kim Minsu', 'minsu@example.com', '2026-01-05', 87.5, 1, '04524'),
+  (2, 'O''Neil, Ann', 'ann@example.com', '2026-02-11 09:30:00', 92, 0, '10001'),
+  (3, '박지연', NULL, '2026-03-20', NULL, 1, '06236');</pre>
+<h3>결과 — 추정한 열 정보</h3><pre>열 | 추정 타입 | NULL 허용 | 빈 값 수 | 최대 길이 | 예시 값
+id | INT | NO | 0 | 1 | 1
+name | VARCHAR(50) | NO | 0 | 11 | Kim Minsu
+email | VARCHAR(50) | YES | 1 | 17 | minsu@example.com
+joined | DATETIME | NO | 0 | 19 | 2026-01-05
+score | DECIMAL(10,1) | YES | 1 | 4 | 87.5
+active | TINYINT(1) | NO | 0 | 5 | true
+zip | VARCHAR(50) | NO | 0 | 5 | 04524</pre>
+</section>
+  <section class="tk-about">
+<h2>이 도구로 할 수 있는 일</h2>
+<p>스프레드시트나 API 응답을 DB 에 넣을 SQL 로 바꿉니다. 데이터는 서버로 전송되지 않습니다.</p>
+<ul><li>입력: CSV·TSV(구분자 자동 감지, 따옴표·줄바꿈 처리), JSON 객체 배열, NDJSON — 파일 선택도 가능</li><li>타입 추정: INT/BIGINT, DECIMAL(정밀도·소수 자릿수), 불리언, DATE, 시각, VARCHAR(길이)/TEXT, JSON(중첩 값), NULL 허용 여부</li><li>방언: 식별자 인용(`<code> </code> `` / " / [ ]), 불리언 표기, 날짜 리터럴, Oracle INSERT ALL, SQL Server N'…', MySQL 역슬래시 이스케이프</li><li>옵션: CREATE TABLE 포함, 중복 무시(INSERT IGNORE / ON CONFLICT DO NOTHING / OR IGNORE), 배치 크기, 빈 칸 NULL, 열 이름 snake_case</li><li>안전: 작은따옴표 이스케이프, 앞자리 0 보존, 'id' 가 고유한 정수면 PRIMARY KEY 제안</li></ul>
+</section>
+  <div class="related-tools">
+  <h2>함께 쓰면 좋은 도구</h2>
+  <div class="related-grid">
+    <a href="csv-sql.html" class="related-card"><span class="related-icon">🗄️</span><span>CSV → SQL</span></a>
+    <a href="csv-json.html" class="related-card"><span class="related-icon">📋</span><span>CSV ↔ JSON 변환</span></a>
+    <a href="csv-validator.html" class="related-card"><span class="related-icon">✅</span><span>CSV 유효성 검사</span></a>
+    <a href="csv-stats.html" class="related-card"><span class="related-icon">📉</span><span>CSV 통계 분석</span></a>
+  </div>
+</div>
+<div class="wooa-orig-anchor"></div>
+<div class="tips-panel"><h3>💡 Tips</h3><ul><li>열 이름의 공백·대소문자는 snake_case 정리를 켜면 SQL 에서 다루기 쉬운 이름이 됩니다.</li><li>행이 많으면 배치 크기를 50~500 으로 하세요. SQL Server 는 한 문장에 최대 1,000행입니다.</li><li>생성된 타입과 PRIMARY KEY 는 출발점일 뿐입니다. 운영 DB 에는 길이·인덱스·제약을 직접 검토해서 쓰세요.</li></ul></div>
+<div class="faq-section"><h2>자주 묻는 질문</h2><details><summary>csv-sql(CSV → SQL) 도구와 무엇이 다른가요?</summary><p>이 도구는 JSON·NDJSON 입력, CREATE TABLE 과 타입 추정, 다섯 가지 DB 방언, 중복 무시 구문을 지원합니다. 단순 INSERT 만 필요하면 CSV → SQL 이 더 간단합니다.</p></details><details><summary>SQL 인젝션은 안전한가요?</summary><p>값은 문자열 리터럴로 이스케이프하지만 신뢰할 수 없는 데이터를 실행하기 전에는 내용을 검토하거나 애플리케이션에서 파라미터 바인딩을 사용하세요.</p></details><details><summary>입력한 데이터가 서버로 전송되나요?</summary><p>아니요. 모든 처리는 브라우저 안에서만 이루어지며 입력한 내용은 서버로 전송되거나 저장되지 않습니다. 개인정보나 사내 설정값, API 키가 들어 있는 데이터도 안심하고 붙여 넣을 수 있습니다.</p></details></div>
+
+</div>
+<aside class="tool-sidebar"></aside>
+</div>
+<footer class="footer"></footer>
+<script src="js/tk.js"></script>
+<script src="js/tools/data-to-sql.js"></script>
+<script src="js/wooahouse-originals-tool.js"></script>
+<script src="js/pwa-install.js"></script>
+<script src="js/wooa-sidebar.js"></script>
+<script src="js/wooa-footer.js"></script>
+</body>
+</html>
